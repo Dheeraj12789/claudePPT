@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1440">
+<title>Anthiva AI — Case Study: Top-20 US Commercial Lender</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#FAF8F5; --black:#1C1917; --ink:#292524; --gray:#78716C; --muted:#A8A29E;
+  --border:#E7E5E4; --card:#FFFFFF; --card-n:#F5F5F4;
+  --acc:#A0522D; --acc-bg:rgba(160,82,45,.06); --acc-br:rgba(160,82,45,.18);
+  --red:#C8291C; --green:#16A34A;
+  --font:'Inter';
+  --hfont:'Bricolage Grotesque';
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:var(--font),sans-serif;color:var(--black);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;}
+.inner{max-width:1296px;width:100%;}
+
+/* Typography */
+.h1{font-family:var(--hfont),sans-serif;font-size:clamp(52px,5.2vw,76px);font-weight:800;letter-spacing:-2.5px;line-height:1.05;color:var(--black);}
+.h2{font-family:var(--hfont),sans-serif;font-size:clamp(36px,3.6vw,52px);font-weight:700;letter-spacing:-1.5px;line-height:1.1;color:var(--black);}
+.h3{font-family:var(--hfont),sans-serif;font-size:clamp(26px,2.8vw,38px);font-weight:700;letter-spacing:-1px;line-height:1.15;color:var(--black);}
+.h4{font-size:clamp(16px,1.6vw,22px);font-weight:700;letter-spacing:-0.3px;line-height:1.25;color:var(--black);}
+.body{font-size:16px;font-weight:400;line-height:1.7;color:var(--gray);}
+.body-sm{font-size:14px;font-weight:400;line-height:1.6;color:var(--gray);}
+.body-lg{font-size:18px;font-weight:400;line-height:1.75;color:var(--gray);}
+.lbl,.eyebrow{font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--acc);}
+.caption{font-size:11px;font-weight:600;letter-spacing:0.5px;color:var(--muted);}
+.stat{font-size:clamp(44px,5.2vw,70px);font-weight:900;letter-spacing:-3px;line-height:1;color:var(--black);}
+.stat-big{font-size:clamp(52px,6vw,80px);font-weight:900;letter-spacing:-4px;line-height:1;color:var(--acc);}
+.stat-med{font-size:clamp(32px,3.5vw,48px);font-weight:900;letter-spacing:-2px;line-height:1;color:var(--acc);}
+.stat-sm{font-size:clamp(26px,2.8vw,38px);font-weight:900;letter-spacing:-1.5px;line-height:1;color:var(--black);}
+.stat-label{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-top:6px;}
+.headline-xl{font-family:var(--hfont),sans-serif;font-size:clamp(48px,5.5vw,76px);font-weight:800;letter-spacing:-3px;line-height:1.02;color:var(--black);}
+
+/* Utility */
+.ta{color:var(--acc);}
+.tw{color:#FFFEF7;}
+.inv .h1,.inv .h2,.inv .h3,.inv .h4,.inv .headline-xl{color:#fff;}
+.inv .body,.inv .body-sm,.inv .body-lg{color:rgba(255,255,255,.55);}
+.inv .lbl,.inv .eyebrow{color:rgba(255,255,255,.38);}
+.inv .caption{color:rgba(255,255,255,.4);}
+
+/* Components */
+.card{background:var(--card);border:1px solid rgba(0,0,0,.06);border-radius:14px;padding:22px;box-shadow:0 0 0 1px rgba(0,0,0,.04),0 1px 2px rgba(0,0,0,.04),0 4px 12px rgba(0,0,0,.06),0 16px 40px rgba(0,0,0,.05);}
+.card-n{background:var(--card-n);border:1px solid var(--border);border-radius:14px;padding:22px;}
+.card-a{background:var(--acc-bg);border:1px solid var(--acc-br);border-radius:14px;padding:22px;box-shadow:0 0 0 1px rgba(160,82,45,.06),0 2px 8px rgba(160,82,45,.06),0 8px 28px rgba(160,82,45,.10);}
+.card-dk{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:22px;}
+.card-red{background:rgba(200,41,28,.06);border:1px solid rgba(200,41,28,.18);border-radius:14px;padding:22px;}
+.card-green{background:rgba(22,163,74,.06);border:1px solid rgba(22,163,74,.2);border-radius:14px;padding:22px;}
+.pill{display:inline-flex;align-items:center;padding:4px 12px;border-radius:100px;font-size:11px;font-weight:600;letter-spacing:.02em;}
+.pill-a{background:var(--acc-bg);color:var(--acc);border:1px solid var(--acc-br);}
+.pill-n{background:var(--card-n);color:var(--gray);border:1px solid var(--border);}
+.pill-k{background:var(--black);color:var(--bg);}
+.pill-w{background:rgba(255,255,255,.15);color:rgba(255,255,255,.9);border:1px solid rgba(255,255,255,.2);}
+.pill-red{background:rgba(200,41,28,.07);color:var(--red);border:1px solid rgba(200,41,28,.18);}
+.pill-green{background:rgba(22,163,74,.07);color:var(--green);border:1px solid rgba(22,163,74,.2);}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:var(--g,40px);align-items:center;}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--g,20px);}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--g,20px);}
+.qbar{border-left:3px solid var(--acc-br);padding:14px 18px;background:var(--acc-bg);border-radius:0 8px 8px 0;}
+.qbar-dk{border-left:3px solid rgba(255,255,255,.3);padding:14px 18px;background:rgba(255,255,255,.06);border-radius:0 8px 8px 0;}
+.hr{height:1px;background:linear-gradient(90deg,transparent,var(--border) 15%,var(--border) 85%,transparent);}
+.hr-white{height:1px;background:rgba(255,255,255,.12);}
+.nbadge{width:24px;height:24px;border-radius:50%;background:var(--black);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:var(--bg);flex-shrink:0;}
+.fstep{flex:1;padding:22px 20px;background:var(--card);border:1px solid rgba(0,0,0,.06);border-radius:12px;box-shadow:0 0 0 1px rgba(0,0,0,.04),0 1px 2px rgba(0,0,0,.04),0 4px 12px rgba(0,0,0,.06),0 16px 40px rgba(0,0,0,.05);}
+.farrow{font-size:20px;color:rgba(0,0,0,.13);flex-shrink:0;align-self:center;}
+.bar{height:6px;border-radius:6px;background:var(--border);margin-top:8px;overflow:hidden;}
+.fill{height:100%;border-radius:6px;background:var(--acc);}
+.donut{width:120px;height:120px;border-radius:50%;position:relative;background:conic-gradient(var(--acc) 0% var(--pct),var(--card-n) var(--pct) 100%);}
+.donut::after{content:attr(data-value);position:absolute;inset:20px;border-radius:50%;background:var(--donut-bg, var(--bg));display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;color:var(--black);}
+.chart-bar{display:flex;align-items:center;gap:12px;margin-bottom:12px;}
+.chart-bar-label{font-size:14px;font-weight:600;color:var(--ink);width:100px;text-align:right;flex-shrink:0;}
+.chart-bar-track{flex:1;height:28px;background:var(--card-n);border-radius:6px;overflow:hidden;}
+.chart-bar-fill{height:100%;border-radius:6px;background:var(--acc);display:flex;align-items:center;justify-content:flex-end;padding-right:10px;}
+.chart-bar-value{font-size:11px;font-weight:700;color:#fff;}
+.section-tag-center{display:flex;align-items:center;justify-content:center;gap:10px;font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:36px;}
+.section-tag-center::before,.section-tag-center::after{content:'';display:block;height:1px;width:32px;background:rgba(255,255,255,.12);}
+
+/* Section variants */
+.section-light{background:var(--bg);}
+.section-white{background:var(--card);}
+.section-dark{background:var(--black);}
+.section-cream{background:var(--card-n);}
+
+/* Slide logo (print only) */
+.slide-logo{display:none;position:absolute;top:24px;right:36px;height:22px;width:auto;z-index:10;}
+
+/* Presentation Mode */
+@media screen {
+  html,body{width:100vw;height:100vh;overflow:hidden;background:var(--bg);font-family:var(--font),sans-serif;color:var(--black);}
+  .slide{
+    position:absolute;inset:0;
+    display:flex;align-items:center;justify-content:center;
+    padding:56px 72px;background:var(--bg);
+    opacity:0;pointer-events:none;
+    transition:opacity .45s cubic-bezier(.4,0,.2,1),transform .45s cubic-bezier(.4,0,.2,1);
+    transform:translateY(10px) scale(0.993);
+    overflow:hidden;
+  }
+  .slide.active{opacity:1;pointer-events:all;transform:scale(1);}
+  .slide.out{opacity:0;transform:translateY(-10px) scale(0.993);}
+  .slide.section-dark{background:var(--black);}
+  .slide.section-cream{background:var(--card-n);}
+  .slide.section-white{background:var(--card);}
+
+  #nav{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:900;
+       display:flex;align-items:center;gap:10px;
+       background:rgba(250,248,245,.96);border:1px solid rgba(0,0,0,.07);border-radius:100px;
+       padding:8px 18px;backdrop-filter:blur(16px);
+       box-shadow:0 0 0 1px rgba(0,0,0,.03),0 2px 4px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.09);}
+  #nav button{background:none;border:none;color:var(--gray);cursor:pointer;font-size:11px;font-weight:700;
+              font-family:inherit;padding:4px 8px;border-radius:6px;letter-spacing:.04em;transition:all .15s;}
+  #nav button:hover{color:var(--black);background:var(--card-n);}
+  .dots{display:flex;gap:5px;align-items:center;}
+  .dot{width:5px;height:5px;border-radius:50%;background:var(--border);cursor:pointer;transition:all .28s;}
+  .dot.on{width:18px;border-radius:3px;background:var(--acc);box-shadow:0 0 0 2.5px var(--acc-br);}
+
+  #logo{position:fixed;top:18px;right:36px;z-index:900;display:flex;align-items:center;}
+  #ctr{position:fixed;top:26px;left:36px;z-index:900;font-size:11px;color:var(--muted);font-weight:600;letter-spacing:.06em;}
+  #prog{position:fixed;top:0;left:0;height:2px;z-index:999;background:var(--acc);transition:width .45s cubic-bezier(.4,0,.2,1);}
+  #pdf-btn{position:fixed;top:18px;right:152px;z-index:900;background:var(--card);border:1px solid var(--border);border-radius:7px;
+           padding:6px 14px;font-size:11px;font-weight:700;color:var(--gray);cursor:pointer;font-family:inherit;
+           letter-spacing:.05em;transition:all .15s;box-shadow:0 1px 3px rgba(0,0,0,.05);}
+  #pdf-btn:hover{color:var(--acc);border-color:var(--acc-br);}
+}
+
+/* Print */
+@media print {
+  @page{size:1440px 810px;margin:0;}
+  html,body{width:1440px;background:var(--bg)!important;font-family:inherit;
+            -webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  #nav,#ctr,#prog,#pdf-btn,#logo{display:none!important;}
+  .slide-logo{display:block!important;position:absolute;top:24px;right:36px;height:22px;width:auto;z-index:10;page-break-inside:avoid;}
+  .slide{
+    position:relative!important;opacity:1!important;pointer-events:all!important;transform:none!important;
+    width:1440px;height:810px;
+    display:flex;align-items:center;justify-content:center;
+    padding:56px 72px;
+    page-break-after:always;page-break-inside:avoid;
+    background:var(--bg)!important;overflow:hidden;
+  }
+  .slide.section-dark{background:var(--black)!important;}
+  .slide.section-cream{background:var(--card-n)!important;}
+  .slide.section-white{background:var(--card)!important;}
+  .slide:last-of-type{page-break-after:auto;}
+  .h1,.headline{font-size:56px!important;letter-spacing:-2.5px!important;}
+  .headline-xl{font-size:68px!important;letter-spacing:-3px!important;}
+  .h2{font-size:42px!important;letter-spacing:-1.5px!important;}
+  .h3{font-size:30px!important;letter-spacing:-1px!important;}
+  .h4{font-size:18px!important;}
+  .body,.body-lg{font-size:16px!important;}
+  .body-sm{font-size:14px!important;}
+  .stat{font-size:64px!important;}
+  .stat-big{font-size:80px!important;}
+  .stat-med{font-size:48px!important;}
+  .stat-sm{font-size:38px!important;}
+  *{box-shadow:none!important;text-shadow:none!important;}
+  .card-a{border:1px solid var(--acc-br)!important;}
+  [aria-hidden="true"]{display:none!important;}
+}
+</style>
+</head>
+<body>
+<div id="logo"><img src="anthiva-logo-light.png" alt="Anthiva" style="height:26px;width:auto;"></div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SLIDE 1 — COVER
+     ═══════════════════════════════════════════════════════════════ -->
+<section class="slide" id="s1">
+  <div aria-hidden="true" style="position:absolute;top:-160px;right:-120px;width:640px;height:640px;border-radius:50%;
+       background:radial-gradient(circle at 55% 45%,rgba(160,82,45,.07) 0%,transparent 62%);pointer-events:none;"></div>
+  <div aria-hidden="true" style="position:absolute;bottom:-200px;left:-80px;width:500px;height:500px;border-radius:50%;
+       background:radial-gradient(circle at 45% 55%,rgba(160,82,45,.04) 0%,transparent 55%);pointer-events:none;"></div>
+  <img class="slide-logo" src="anthiva-logo-light.png" alt="Anthiva">
+  <div class="inner">
+    <div style="margin-bottom:28px;">
+      <span class="lbl">Anthiva AI &mdash; Case Study</span>
+    </div>
+    <h1 class="headline-xl" style="max-width:1080px; margin-bottom:20px;">
+      From 5-Day Underwriting<br>to <span class="ta">Same-Day Decisions</span>
+    </h1>
+    <p class="body-lg" style="max-width:620px; margin-bottom:56px;">
+      How a Top-20 US Commercial Lender Transformed Credit Operations with Anthiva
+    </p>
+    <div style="display:flex; gap:0; align-items:center;">
+      <div style="padding-right:40px;">
+        <div class="stat-sm" style="color:var(--acc);">Top-20</div>
+        <div class="body-sm" style="margin-top:4px;">US Commercial Lender</div>
+      </div>
+      <div style="width:1px; height:44px; background:var(--border);"></div>
+      <div style="padding:0 40px;">
+        <div class="stat-sm" style="color:var(--acc);">$40B+</div>
+        <div class="body-sm" style="margin-top:4px;">Assets Under Management</div>
+      </div>
+      <div style="width:1px; height:44px; background:var(--border);"></div>
+      <div style="padding-left:40px;">
+        <div class="stat-sm" style="color:var(--acc);">12,000</div>
+        <div class="body-sm" style="margin-top:4px;">Loan Files per Year</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SLIDE 2 — CLIENT CONTEXT
+     ═══════════════════════════════════════════════════════════════ -->
+<section class="slide section-cream" id="s2">
+  <img class="slide-logo" src="anthiva-logo-light.png" alt="Anthiva">
+  <div class="inner">
+    <div style="margin-bottom:12px;">
+      <span class="lbl">Client Profile</span>
+    </div>
+    <h2 class="h2" style="margin-bottom:44px; max-width:900px;">
+      A National Lender Serving Mid-Market &amp; Commercial Borrowers
+    </h2>
+    <div class="grid2" style="--g:48px;">
+      <div>
+        <p class="body-lg" style="margin-bottom:20px;">
+          One of the 20 largest commercial lenders in the United States, serving borrowers across CRE, C&amp;I, and SBA lending verticals with offices in 28 states.
+        </p>
+        <div class="qbar" style="margin-top:20px;">
+          <p class="body-sm" style="font-weight:600; color:var(--ink);">
+            &ldquo;We knew our document workflows were the bottleneck &mdash; we just didn't know how much they were costing us.&rdquo;
+          </p>
+        </div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:14px;">
+        <div class="card" style="display:flex; align-items:center; gap:18px; padding:20px 24px;">
+          <div class="stat-med" style="flex-shrink:0;">$40B+</div>
+          <div>
+            <div class="h4" style="font-size:15px;">Total AUM</div>
+            <div class="body-sm">Across all lending verticals</div>
+          </div>
+        </div>
+        <div class="card" style="display:flex; align-items:center; gap:18px; padding:20px 24px;">
+          <div class="stat-med" style="flex-shrink:0;">340+</div>
+          <div>
+            <div class="h4" style="font-size:15px;">Credit Analysts</div>
+            <div class="body-sm">Processing files across 28 states</div>
+          </div>
+        </div>
+        <div class="card" style="display:flex; align-items:center; gap:18px; padding:20px 24px;">
+          <div class="stat-med" style="flex-shrink:0;">12K</div>
+          <div>
+            <div class="h4" style="font-size:15px;">Annual Loan Files</div>
+            <div class="body-sm">CRE, C&amp;I, and SBA applications</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SLIDE 3 — THE CHALLENGE
+     ═══════════════════════════════════════════════════════════════ -->
+<section class="slide" id="s3">
+  <img class="slide-logo" src="anthiva-logo-light.png" alt="Anthiva">
+  <div class="inner">
+    <div style="margin-bottom:12px;">
+      <span class="lbl">The Challenge</span>
+    </div>
+    <h2 class="h2" style="margin-bottom:44px; max-width:960px;">
+      70% of Analyst Time Spent on Document Review &mdash; <span class="ta">Not Credit Decisions</span>
+    </h2>
+    <div class="grid2" style="--g:48px;">
+      <div>
+        <p class="body-lg" style="margin-bottom:20px;">
+          Every loan application required analysts to manually review 40-80 documents &mdash; tax returns, bank statements, appraisals, title reports, environmental assessments.
+        </p>
+        <p class="body" style="margin-bottom:24px;">
+          Average underwriting took 5 days. Competitors had cut that to 2. Borrowers were walking.
+        </p>
+        <div style="display:flex; gap:8px;">
+          <span class="pill pill-red">5-day close time</span>
+          <span class="pill pill-n">Competitors at 2 days</span>
+        </div>
+      </div>
+      <div class="card-n" style="padding:32px 28px;">
+        <div class="h4" style="margin-bottom:20px;">The Analyst's Day</div>
+        <div style="display:flex; flex-direction:column; gap:16px;">
+          <div style="display:flex; align-items:center; gap:14px;">
+            <div style="width:48px; text-align:right;"><span style="font-size:28px; font-weight:800; color:var(--acc);">70%</span></div>
+            <div>
+              <div class="body-sm" style="font-weight:600; color:var(--ink);">Document extraction &amp; review</div>
+              <div class="bar" style="width:260px;"><div class="fill" style="width:70%;"></div></div>
+            </div>
+          </div>
+          <div style="display:flex; align-items:center; gap:14px;">
+            <div style="width:48px; text-align:right;"><span style="font-size:28px; font-weight:800; color:var(--acc);">20%</span></div>
+            <div>
+              <div class="body-sm" style="font-weight:600; color:var(--ink);">Data entry &amp; formatting</div>
+              <div class="bar" style="width:260px;"><div class="fill" style="width:20%;"></div></div>
+            </div>
+          </div>
+          <div style="display:flex; align-items:center; gap:14px;">
+            <div style="width:48px; text-align:right;"><span style="font-size:28px; font-weight:800; color:var(--acc);">10%</span></div>
+            <div>
+              <div class="body-sm" style="font-weight:600; color:var(--ink);">Actual credit analysis</div>
+              <div class="bar" style="width:260px;"><div class="fill" style="width:10%;"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SLIDE 4 — CHALLENGE DEPTH (Data)
+     ═══════════════════════════════════════════════════════════════ -->
+<section class="slide section-white" id="s4">
+  <img class="slide-logo" src="anthiva-logo-light.png" alt="Anthiva">
+  <div class="inner">
+    <div style="margin-bottom:12px;">
+      <span class="lbl">Quantified Pain</span>
+    </div>
+    <h2 class="h2" style="margin-bottom:44px; max-width:900px;">
+      The Cost of Manual Underwriting at Scale
+    </h2>
+    <div class="grid4" style="--g:16px;">
+      <div class="card-red" style="padding:28px 24px;">
+        <div style="font-size:clamp(36px,3.5vw,48px); font-weight:900; color:var(--red); letter-spacing:-2px; margin-bottom:10px;">4-6hrs</div>
+        <div class="h4" style="font-size:15px; margin-bottom:6px;">Per Loan File</div>
+        <div class="body-sm">Manual extraction and cross-referencing per application</div>
+      </div>
+      <div class="card-red" style="padding:28px 24px;">
+        <div style="font-size:clamp(36px,3.5vw,48px); font-weight:900; color:var(--red); letter-spacing:-2px; margin-bottom:10px;">23%</div>
+        <div class="h4" style="font-size:15px; margin-bottom:6px;">Extraction Errors</div>
+        <div class="body-sm">Human error rate across data fields in manual review</div>
+      </div>
+      <div class="card-red" style="padding:28px 24px;">
+        <div style="font-size:clamp(36px,3.5vw,48px); font-weight:900; color:var(--red); letter-spacing:-2px; margin-bottom:10px;">$4.1M</div>
+        <div class="h4" style="font-size:15px; margin-bottom:6px;">Annual Processing Cost</div>
+        <div class="body-sm">Fully loaded cost of document review operations</div>
+      </div>
+      <div class="card-red" style="padding:28px 24px;">
+        <div style="font-size:clamp(36px,3.5vw,48px); font-weight:900; color:var(--red); letter-spacing:-2px; margin-bottom:10px;">34%</div>
+        <div class="h4" style="font-size:15px; margin-bottom:6px;">Borrower Drop-Off</div>
+        <div class="body-sm">Applications abandoned due to slow turnaround</div>
+      </div>
+    </div>
+    <div class="caption" style="position:absolute;bottom:24px;left:72px;">Source: Internal client data, 2025&ndash;2026</div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SLIDE 5 — SECTION DIVIDER
+     ═══════════════════════════════════════════════════════════════ -->
+<section class="slide section-dark inv" id="s5">
+  <img class="slide-logo" src="anthiva-logo-dark.png" alt="Anthiva">
+  <div class="inner" style="text-align:center; display:flex; flex-direction:column; align-items:center; justify-content:center;">
+    <div class="section-tag-center">The Transformation</div>
+    <h1 class="h1" style="color:#fff; max-width:800px; margin-bottom:20px;">
+      Extract. Analyze. Act.
+    </h1>
+    <p class="body-lg" style="color:rgba(255,255,255,.5); max-width:520px;">
+      A 3-phase deployment that redefined how 340 analysts work &mdash; in under 6 months.
+    </p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SLIDE 6 — SOLUTION DEPLOYED (Timeline)
+     ═══════════════════════════════════════════════════════════════ -->
+<section class="slide" id="s6">
+  <img class="slide-logo" src="anthiva-logo-light.png" alt="Anthiva">
+  <div class="inner">
+    <div style="margin-bottom:12px;">
+      <span class="lbl">Deployment</span>
+    </div>
+    <h2 class="h2" style="margin-bottom:44px; max-width:900px;">
+      3-Phase Rollout: Pilot to Full Deployment in 22 Weeks
+    </h2>
+    <div class="grid3" style="--g:20px;">
+      <div class="card" style="padding:32px 26px; border-top:3px solid var(--acc);">
+        <div style="display:flex; align-items:center; gap:10px; margin-bottom:18px;">
+          <div class="nbadge" style="background:var(--acc); color:#fff;">1</div>
+          <span class="pill pill-a">Weeks 1-4</span>
+        </div>
+        <div class="h4" style="margin-bottom:8px;">Pilot Program</div>
+        <p class="body-sm" style="margin-bottom:14px;">
+          25 analysts on CRE loans. 500 files processed. Validated 99.2% extraction accuracy.
+        </p>
+        <div class="caption">Milestone: Board approval for Phase 2</div>
+      </div>
+      <div class="card" style="padding:32px 26px; border-top:3px solid var(--acc);">
+        <div style="display:flex; align-items:center; gap:10px; margin-bottom:18px;">
+          <div class="nbadge" style="background:var(--acc); color:#fff;">2</div>
+          <span class="pill pill-a">Weeks 5-14</span>
+        </div>
+        <div class="h4" style="margin-bottom:8px;">LOS Integration</div>
+        <p class="body-sm" style="margin-bottom:14px;">
+          API connection to existing loan origination system. SSO, audit logging, compliance mapping.
+        </p>
+        <div class="caption">Milestone: Zero-downtime go-live</div>
+      </div>
+      <div class="card" style="padding:32px 26px; border-top:3px solid var(--acc);">
+        <div style="display:flex; align-items:center; gap:10px; margin-bottom:18px;">
+          <div class="nbadge" style="background:var(--acc); color:#fff;">3</div>
+          <span class="pill pill-a">Weeks 15-22</span>
+        </div>
+        <div class="h4" style="margin-bottom:8px;">Full Deployment</div>
+        <p class="body-sm" style="margin-bottom:14px;">
+          All 340 analysts, all verticals. Custom workflows for CRE, C&amp;I, and SBA lending.
+        </p>
+        <div class="caption">Milestone: 12,000 files/year capacity</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SLIDE 7 — IMPLEMENTATION (Flow)
+     ═══════════════════════════════════════════════════════════════ -->
+<section class="slide section-cream" id="s7">
+  <img class="slide-logo" src="anthiva-logo-light.png" alt="Anthiva">
+  <div class="inner">
+    <div style="margin-bottom:12px;">
+      <span class="lbl">Technical Integration</span>
+    </div>
+    <h2 class="h2" style="margin-bottom:44px; max-width:900px;">
+      API-Native Architecture, Zero Workflow Disruption
+    </h2>
+    <div style="display:flex; gap:12px; align-items:stretch;">
+      <div class="fstep" style="text-align:center;">
+        <div class="nbadge" style="margin:0 auto 12px; background:var(--acc); color:#fff;">1</div>
+        <div class="h4" style="font-size:14px; margin-bottom:6px;">Document Intake</div>
+        <div class="body-sm">Email, portal upload, LOS push &mdash; any source</div>
+      </div>
+      <div class="farrow">&rarr;</div>
+      <div class="fstep" style="text-align:center;">
+        <div class="nbadge" style="margin:0 auto 12px; background:var(--acc); color:#fff;">2</div>
+        <div class="h4" style="font-size:14px; margin-bottom:6px;">Anthiva Extract</div>
+        <div class="body-sm">Agentic vision AI reads every page, any format</div>
+      </div>
+      <div class="farrow">&rarr;</div>
+      <div class="fstep" style="text-align:center;">
+        <div class="nbadge" style="margin:0 auto 12px; background:var(--acc); color:#fff;">3</div>
+        <div class="h4" style="font-size:14px; margin-bottom:6px;">Cross-Reference</div>
+        <div class="body-sm">Market data, registries, benchmark validation</div>
+      </div>
+      <div class="farrow">&rarr;</div>
+      <div class="fstep" style="text-align:center;">
+        <div class="nbadge" style="margin:0 auto 12px; background:var(--acc); color:#fff;">4</div>
+        <div class="h4" style="font-size:14px; margin-bottom:6px;">Analyst Dashboard</div>
+        <div class="body-sm">Pre-populated credit memo, flagged exceptions</div>
+      </div>
+      <div class="farrow">&rarr;</div>
+      <div class="fstep" style="text-align:center;">
+        <div class="nbadge" style="margin:0 auto 12px; background:var(--acc); color:#fff;">5</div>
+        <div class="h4" style="font-size:14px; margin-bottom:6px;">LOS Sync</div>
+        <div class="body-sm">Structured data pushed back via API, audit-ready</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SLIDE 8 — RESULTS OVERVIEW (Before/After)
+     ═══════════════════════════════════════════════════════════════ -->
+<section class="slide" id="s8">
+  <img class="slide-logo" src="anthiva-logo-light.png" alt="Anthiva">
+  <div class="inner">
+    <div style="margin-bottom:12px;">
+      <span class="lbl">Results</span>
+    </div>
+    <h2 class="h2" style="margin-bottom:44px; max-width:900px;">
+      Before &amp; After: A Fundamentally Different Operation
+    </h2>
+    <div class="grid2" style="--g:28px;">
+      <div class="card-red" style="padding:32px 28px;">
+        <div style="display:flex; align-items:center; gap:8px; margin-bottom:24px;">
+          <span class="pill pill-red">Before Anthiva</span>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:20px;">
+          <div>
+            <div style="font-size:32px; font-weight:900; color:var(--red); letter-spacing:-1.5px;">4.5 hours</div>
+            <div class="body-sm">Average processing time per file</div>
+          </div>
+          <div class="hr"></div>
+          <div>
+            <div style="font-size:32px; font-weight:900; color:var(--red); letter-spacing:-1.5px;">77%</div>
+            <div class="body-sm">Extraction accuracy rate</div>
+          </div>
+          <div class="hr"></div>
+          <div>
+            <div style="font-size:32px; font-weight:900; color:var(--red); letter-spacing:-1.5px;">5 days</div>
+            <div class="body-sm">Average time to close</div>
+          </div>
+          <div class="hr"></div>
+          <div>
+            <div style="font-size:32px; font-weight:900; color:var(--red); letter-spacing:-1.5px;">$340</div>
+            <div class="body-sm">Cost per file processed</div>
+          </div>
+        </div>
+      </div>
+      <div class="card-green" style="padding:32px 28px;">
+        <div style="display:flex; align-items:center; gap:8px; margin-bottom:24px;">
+          <span class="pill pill-green">After Anthiva</span>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:20px;">
+          <div>
+            <div style="font-size:32px; font-weight:900; color:var(--green); letter-spacing:-1.5px;">12 minutes</div>
+            <div class="body-sm">Average processing time per file</div>
+          </div>
+          <div class="hr"></div>
+          <div>
+            <div style="font-size:32px; font-weight:900; color:var(--green); letter-spacing:-1.5px;">99.7%</div>
+            <div class="body-sm">Extraction accuracy rate</div>
+          </div>
+          <div class="hr"></div>
+          <div>
+            <div style="font-size:32px; font-weight:900; color:var(--green); letter-spacing:-1.5px;">8 hours</div>
+            <div class="body-sm">Average time to close</div>
+          </div>
+          <div class="hr"></div>
+          <div>
+            <div style="font-size:32px; font-weight:900; color:var(--green); letter-spacing:-1.5px;">$52</div>
+            <div class="body-sm">Cost per file processed</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="caption" style="position:absolute;bottom:24px;left:72px;">Source: Internal client data, 2025&ndash;2026</div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SLIDE 9 — DETAILED METRICS (Progress Bars)
+     ═══════════════════════════════════════════════════════════════ -->
+<section class="slide section-cream" id="s9">
+  <img class="slide-logo" src="anthiva-logo-light.png" alt="Anthiva">
+  <div class="inner">
+    <div style="margin-bottom:12px;">
+      <span class="lbl">Key Metrics</span>
+    </div>
+    <h2 class="h2" style="margin-bottom:44px; max-width:900px;">
+      Every Critical KPI Transformed
+    </h2>
+    <div class="grid2" style="--g:40px;">
+      <div style="display:flex; flex-direction:column; gap:16px;">
+        <div class="chart-bar">
+          <div class="chart-bar-label">Processing Time</div>
+          <div class="chart-bar-track"><div class="chart-bar-fill" style="width:96%;"><span class="chart-bar-value">96% faster</span></div></div>
+        </div>
+        <div class="chart-bar">
+          <div class="chart-bar-label">Accuracy</div>
+          <div class="chart-bar-track"><div class="chart-bar-fill" style="width:99.7%;"><span class="chart-bar-value">99.7%</span></div></div>
+        </div>
+        <div class="chart-bar">
+          <div class="chart-bar-label">Cost Reduction</div>
+          <div class="chart-bar-track"><div class="chart-bar-fill" style="width:85%;"><span class="chart-bar-value">85% saved</span></div></div>
+        </div>
+        <div class="chart-bar">
+          <div class="chart-bar-label">Close Time</div>
+          <div class="chart-bar-track"><div class="chart-bar-fill" style="width:84%;"><span class="chart-bar-value">84% faster</span></div></div>
+        </div>
+      </div>
+      <div style="display:flex; gap:32px; align-items:center; justify-content:center;">
+        <div style="text-align:center;">
+          <div class="donut" style="--pct:96%; --donut-bg:var(--card-n); margin:0 auto 12px;" data-value="96%"></div>
+          <div class="h4" style="font-size:14px;">Processing Time</div>
+          <div class="body-sm">4.5 hrs &rarr; 12 min</div>
+        </div>
+        <div style="text-align:center;">
+          <div class="donut" style="--pct:85%; --donut-bg:var(--card-n); margin:0 auto 12px;" data-value="85%"></div>
+          <div class="h4" style="font-size:14px;">Cost Reduction</div>
+          <div class="body-sm">$340 &rarr; $52 per file</div>
+        </div>
+      </div>
+    </div>
+    <div class="caption" style="position:absolute;bottom:24px;left:72px;">Source: Internal client data, 2025&ndash;2026</div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SLIDE 10 — BUSINESS IMPACT
+     ═══════════════════════════════════════════════════════════════ -->
+<section class="slide" id="s10">
+  <img class="slide-logo" src="anthiva-logo-light.png" alt="Anthiva">
+  <div class="inner">
+    <div style="margin-bottom:12px;">
+      <span class="lbl">Business Impact</span>
+    </div>
+    <h2 class="h2" style="margin-bottom:48px; max-width:900px;">
+      Full ROI Achieved in <span class="ta">90 Days</span>
+    </h2>
+    <div class="grid2" style="--g:40px;">
+      <div style="display:flex; flex-direction:column; gap:20px;">
+        <div class="card-a" style="padding:32px 28px;">
+          <div style="font-size:clamp(48px,5vw,64px); font-weight:900; color:var(--acc); letter-spacing:-3px; margin-bottom:6px;">$2.8M</div>
+          <div class="h4" style="margin-bottom:4px;">Annual Cost Savings</div>
+          <div class="body-sm">Direct reduction in processing, rework, and error remediation costs</div>
+        </div>
+        <div class="card" style="padding:28px 24px; display:flex; align-items:center; gap:20px;">
+          <div style="font-size:36px; font-weight:900; color:var(--acc); letter-spacing:-2px;">3x</div>
+          <div>
+            <div class="h4" style="font-size:15px;">More Loans Processed</div>
+            <div class="body-sm">Same headcount, triple throughput</div>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:16px;">
+        <div class="card-n" style="display:flex; align-items:center; gap:16px; padding:20px 24px;">
+          <div class="nbadge" style="background:var(--green); color:#fff; width:28px; height:28px; font-size:14px;">&#10003;</div>
+          <div>
+            <div class="h4" style="font-size:15px;">Borrower Drop-Off Halved</div>
+            <div class="body-sm">34% &rarr; 16% with same-day decisions</div>
+          </div>
+        </div>
+        <div class="card-n" style="display:flex; align-items:center; gap:16px; padding:20px 24px;">
+          <div class="nbadge" style="background:var(--green); color:#fff; width:28px; height:28px; font-size:14px;">&#10003;</div>
+          <div>
+            <div class="h4" style="font-size:15px;">$8.2M New Revenue Captured</div>
+            <div class="body-sm">Loans previously lost to faster competitors</div>
+          </div>
+        </div>
+        <div class="card-n" style="display:flex; align-items:center; gap:16px; padding:20px 24px;">
+          <div class="nbadge" style="background:var(--green); color:#fff; width:28px; height:28px; font-size:14px;">&#10003;</div>
+          <div>
+            <div class="h4" style="font-size:15px;">Zero Compliance Findings</div>
+            <div class="body-sm">First clean audit in 4 years post-deployment</div>
+          </div>
+        </div>
+        <div class="card-n" style="display:flex; align-items:center; gap:16px; padding:20px 24px;">
+          <div class="nbadge" style="background:var(--green); color:#fff; width:28px; height:28px; font-size:14px;">&#10003;</div>
+          <div>
+            <div class="h4" style="font-size:15px;">Analyst Satisfaction Up 62%</div>
+            <div class="body-sm">Focus shifted from extraction to decision-making</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="caption" style="position:absolute;bottom:24px;left:72px;">Source: Internal client data, 2025&ndash;2026</div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SLIDE 11 — CLIENT QUOTE
+     ═══════════════════════════════════════════════════════════════ -->
+<section class="slide section-dark inv" id="s11">
+  <img class="slide-logo" src="anthiva-logo-dark.png" alt="Anthiva">
+  <div class="inner" style="display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center;">
+    <div style="margin-bottom:48px;">
+      <span class="lbl" style="color:var(--acc);">Client Testimonial</span>
+    </div>
+    <div style="max-width:940px; margin-bottom:40px;">
+      <p style="font-family:var(--hfont),sans-serif; font-size:clamp(24px,2.8vw,36px); font-weight:700; letter-spacing:-1px; line-height:1.35; color:#fff; font-style:italic;">
+        &ldquo;Anthiva didn't just speed up our process &mdash; it fundamentally changed what our credit team does. They went from spending their days reading documents to actually making credit decisions. That's the transformation we needed.&rdquo;
+      </p>
+    </div>
+    <div class="hr-white" style="width:80px; margin-bottom:28px;"></div>
+    <div>
+      <div style="font-size:16px; font-weight:700; color:rgba(255,255,255,.9); margin-bottom:4px;">Sarah Mitchell</div>
+      <div style="font-size:14px; font-weight:500; color:rgba(255,255,255,.45);">SVP, Credit Operations</div>
+      <div style="font-size:13px; font-weight:500; color:rgba(255,255,255,.3); margin-top:2px;">Top-20 US Commercial Lender &bull; $40B+ AUM</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SLIDE 12 — CTA
+     ═══════════════════════════════════════════════════════════════ -->
+<section class="slide" id="s12">
+  <div aria-hidden="true" style="position:absolute;top:-160px;right:-120px;width:640px;height:640px;border-radius:50%;
+       background:radial-gradient(circle at 55% 45%,rgba(160,82,45,.07) 0%,transparent 62%);pointer-events:none;"></div>
+  <div aria-hidden="true" style="position:absolute;bottom:-200px;left:-80px;width:500px;height:500px;border-radius:50%;
+       background:radial-gradient(circle at 45% 55%,rgba(160,82,45,.04) 0%,transparent 55%);pointer-events:none;"></div>
+  <img class="slide-logo" src="anthiva-logo-light.png" alt="Anthiva">
+  <div class="inner" style="text-align:center; display:flex; flex-direction:column; align-items:center; justify-content:center;">
+    <div style="margin-bottom:24px;">
+      <span class="lbl">Next Steps</span>
+    </div>
+    <h2 class="h2" style="max-width:800px; margin-bottom:16px;">
+      Ready to Transform<br>Your Operations?
+    </h2>
+    <p class="body-lg" style="max-width:520px; margin-bottom:40px;">
+      See how Anthiva can deliver the same results for your lending team &mdash; in 90 days or less.
+    </p>
+    <div class="card-a" style="display:inline-flex; align-items:center; gap:24px; padding:20px 40px; border-radius:12px; margin-bottom:40px;">
+      <span class="h4" style="color:var(--acc); font-size:18px;">Request a Demo</span>
+      <div style="width:1px; height:28px; background:var(--acc-br);"></div>
+      <span class="pill pill-a" style="font-size:13px; padding:6px 16px;">anthiva.ai</span>
+    </div>
+    <div class="hr" style="max-width:600px; width:100%; margin-bottom:24px;"></div>
+    <div style="display:flex; gap:40px; align-items:center; justify-content:center;">
+      <div style="display:flex; align-items:center; gap:8px;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--gray)" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        <span class="body-sm">dheeraj@anthiva.ai</span>
+      </div>
+      <div style="display:flex; align-items:center; gap:8px;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--gray)" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+        <span class="body-sm">anthiva.ai</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Navigation -->
+<div id="nav">
+  <button onclick="go(-1)">PREV</button>
+  <div class="dots" id="dots"></div>
+  <button onclick="go(1)">NEXT</button>
+</div>
+<div id="ctr"><span id="cn">01</span> / <span id="tt">12</span></div>
+<div id="prog"></div>
+<button id="pdf-btn" onclick="window.print()">PDF</button>
+
+<script>
+const S=document.querySelectorAll('.slide'),N=S.length;
+let c=0;
+function show(i){
+  S.forEach((s,j)=>{s.classList.remove('active','out');if(j<i)s.classList.add('out');if(j===i)s.classList.add('active');});
+  document.getElementById('cn').textContent=String(i+1).padStart(2,'0');
+  document.getElementById('prog').style.width=((i+1)/N*100)+'%';
+  document.querySelectorAll('.dot').forEach((d,j)=>{d.classList.toggle('on',j===i);});
+  c=i;
+}
+function go(d){show(Math.max(0,Math.min(N-1,c+d)));}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' ')go(1);
+  if(e.key==='ArrowLeft')go(-1);
+});
+const dotsEl=document.getElementById('dots');
+for(let i=0;i<N;i++){const d=document.createElement('div');d.className='dot'+(i===0?' on':'');d.onclick=()=>show(i);dotsEl.appendChild(d);}
+document.getElementById('tt').textContent=String(N).padStart(2,'0');
+show(0);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1440">
+<title>Anthiva AI — Pitch Deck</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#FFFEF7; --black:#101010; --ink:#2C2C2C; --gray:#737373; --muted:#A6A6A6;
+  --border:#E8E8E4; --card:#FFFFFF; --card-n:#F5F5F0;
+  --acc:#1A56DB; --acc-bg:rgba(26,86,219,.06); --acc-br:rgba(26,86,219,.18);
+  --red:#C8291C; --green:#16A34A;
+  --font:'Inter';
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:var(--font),sans-serif;color:var(--black);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;}
+.inner{max-width:1296px;width:100%;}
+
+/* Typography */
+.h1{font-size:clamp(52px,5.2vw,76px);font-weight:800;letter-spacing:-2.5px;line-height:1.05;color:var(--black);}
+.h2{font-size:clamp(36px,3.6vw,52px);font-weight:700;letter-spacing:-1.5px;line-height:1.1;color:var(--black);}
+.h3{font-size:clamp(26px,2.8vw,38px);font-weight:600;letter-spacing:-1px;line-height:1.15;color:var(--black);}
+.h4{font-size:clamp(16px,1.6vw,22px);font-weight:700;letter-spacing:-0.3px;line-height:1.25;color:var(--black);}
+.body{font-size:16px;font-weight:400;line-height:1.7;color:var(--gray);}
+.body-sm{font-size:14px;font-weight:400;line-height:1.6;color:var(--gray);}
+.body-lg{font-size:18px;font-weight:400;line-height:1.75;color:var(--gray);}
+.lbl,.eyebrow{font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--acc);}
+.caption{font-size:11px;font-weight:600;letter-spacing:0.5px;color:var(--muted);}
+.stat{font-size:clamp(44px,5.2vw,70px);font-weight:900;letter-spacing:-3px;line-height:1;color:var(--black);}
+.stat-sm{font-size:clamp(26px,2.8vw,38px);font-weight:900;letter-spacing:-1.5px;line-height:1;color:var(--black);}
+.stat-n{font-size:clamp(18px,2vw,26px);font-weight:800;letter-spacing:-1px;line-height:1;}
+.stat-big{font-size:clamp(52px,6vw,80px);font-weight:900;letter-spacing:-4px;line-height:1;color:var(--acc);}
+.stat-big-white{font-size:clamp(52px,6vw,80px);font-weight:900;letter-spacing:-4px;line-height:1;color:#FFFEF7;}
+.stat-med{font-size:clamp(32px,3.5vw,48px);font-weight:900;letter-spacing:-2px;line-height:1;color:var(--acc);}
+.stat-label{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-top:6px;}
+.headline-xl{font-size:clamp(48px,5.5vw,76px);font-weight:900;letter-spacing:-4px;line-height:1.02;color:var(--black);}
+
+/* Utility */
+.ta{color:var(--acc);}
+.tw{color:#FFFEF7;}
+.inv .h1,.inv .h2,.inv .h3,.inv .h4{color:#fff;}
+.inv .body,.inv .body-sm,.inv .body-lg{color:rgba(255,255,255,.55);}
+.inv .lbl,.inv .eyebrow{color:rgba(255,255,255,.38);}
+.inv .caption{color:rgba(255,255,255,.4);}
+
+/* Components */
+.card{background:var(--card);border:1px solid rgba(0,0,0,.06);border-radius:14px;padding:22px;box-shadow:0 0 0 1px rgba(0,0,0,.04),0 1px 2px rgba(0,0,0,.04),0 4px 12px rgba(0,0,0,.06),0 16px 40px rgba(0,0,0,.05);}
+.card-n{background:var(--card-n);border:1px solid var(--border);border-radius:14px;padding:22px;}
+.card-a{background:var(--acc-bg);border:1px solid var(--acc-br);border-radius:14px;padding:22px;box-shadow:0 0 0 1px rgba(26,86,219,.06),0 2px 8px rgba(26,86,219,.06),0 8px 28px rgba(26,86,219,.10);}
+.card-dk{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:22px;}
+.card-red{background:rgba(200,41,28,.06);border:1px solid rgba(200,41,28,.18);border-radius:14px;padding:22px;}
+.card-green{background:rgba(22,163,74,.06);border:1px solid rgba(22,163,74,.2);border-radius:14px;padding:22px;}
+.pill{display:inline-flex;align-items:center;padding:4px 12px;border-radius:100px;font-size:11px;font-weight:600;letter-spacing:.02em;}
+.pill-a{background:var(--acc-bg);color:var(--acc);border:1px solid var(--acc-br);}
+.pill-n{background:var(--card-n);color:var(--gray);border:1px solid var(--border);}
+.pill-k{background:var(--black);color:var(--bg);}
+.pill-w{background:rgba(255,255,255,.15);color:rgba(255,255,255,.9);border:1px solid rgba(255,255,255,.2);}
+.pill-red{background:rgba(200,41,28,.07);color:var(--red);border:1px solid rgba(200,41,28,.18);}
+.pill-green{background:rgba(22,163,74,.07);color:var(--green);border:1px solid rgba(22,163,74,.2);}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:var(--g,40px);align-items:center;}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--g,20px);}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--g,20px);}
+.qbar{border-left:3px solid var(--acc-br);padding:14px 18px;background:var(--acc-bg);border-radius:0 8px 8px 0;}
+.qbar-dk{border-left:3px solid rgba(255,255,255,.3);padding:14px 18px;background:rgba(255,255,255,.06);border-radius:0 8px 8px 0;}
+.big-quote{font-size:clamp(22px,2.5vw,32px);font-weight:700;letter-spacing:-.8px;line-height:1.35;color:var(--black);font-style:italic;border-left:4px solid var(--acc);padding-left:28px;}
+.big-quote-white{font-size:clamp(22px,2.5vw,32px);font-weight:700;letter-spacing:-.8px;line-height:1.35;color:#FFFEF7;font-style:italic;border-left:4px solid rgba(255,255,255,.3);padding-left:28px;}
+.hr{height:1px;background:linear-gradient(90deg,transparent,var(--border) 15%,var(--border) 85%,transparent);}
+.hr-white{height:1px;background:rgba(255,255,255,.12);}
+.nbadge{width:24px;height:24px;border-radius:50%;background:var(--black);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:var(--bg);flex-shrink:0;}
+.fstep{flex:1;padding:22px 20px;background:var(--card);border:1px solid rgba(0,0,0,.06);border-radius:12px;box-shadow:0 0 0 1px rgba(0,0,0,.04),0 1px 2px rgba(0,0,0,.04),0 4px 12px rgba(0,0,0,.06),0 16px 40px rgba(0,0,0,.05);}
+.farrow{font-size:20px;color:rgba(0,0,0,.13);flex-shrink:0;align-self:center;}
+.bar{height:4px;border-radius:4px;background:var(--border);margin-top:5px;overflow:hidden;}
+.fill{height:100%;border-radius:4px;background:var(--acc);}
+.section-tag{display:inline-flex;align-items:center;gap:10px;font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted);margin-bottom:36px;}
+.section-tag::before,.section-tag::after{content:'';display:block;height:1px;width:32px;background:var(--border);}
+.section-tag-center{display:flex;align-items:center;justify-content:center;gap:10px;font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:36px;}
+.section-tag-center::before,.section-tag-center::after{content:'';display:block;height:1px;width:32px;background:rgba(255,255,255,.12);}
+
+/* Status dots */
+.cd{width:9px;height:9px;border-radius:50%;background:var(--border);border:1px solid #D0D0CB;flex-shrink:0;display:inline-block;}
+.cd.on{background:var(--acc);border-color:var(--acc);}
+.cd.half{background:linear-gradient(90deg,var(--muted) 50%,var(--border) 50%);border-color:var(--border);}
+
+/* Comparison Table */
+.comp-table{width:100%;border-collapse:collapse;font-size:13px;}
+.comp-table th{text-align:left;padding:10px 14px;font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--acc);border-bottom:2px solid var(--black);}
+.comp-table td{padding:12px 14px;border-bottom:1px solid var(--border);color:var(--ink);vertical-align:middle;}
+.comp-table tr.anthiva-row td{background:rgba(26,86,219,.05);font-weight:700;border-bottom:none;}
+.comp-table tr.anthiva-row td:first-child{color:var(--acc);}
+
+/* Donut chart */
+.donut{width:120px;height:120px;border-radius:50%;position:relative;
+       background:conic-gradient(var(--acc) 0% var(--pct),var(--card-n) var(--pct) 100%);}
+.donut::after{content:attr(data-value);position:absolute;inset:16%;border-radius:50%;background:var(--donut-bg, var(--bg));
+              display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:var(--black);}
+
+/* Section variants */
+.section-light{background:var(--bg);}
+.section-white{background:var(--card);}
+.section-dark{background:var(--black);}
+.section-cream{background:var(--card-n);}
+.section-blue{background:var(--acc);}
+
+/* Slide logo (print only) */
+.slide-logo{display:none;position:absolute;top:24px;right:36px;height:22px;width:auto;z-index:10;}
+
+/* Presentation Mode */
+@media screen {
+  html,body{width:100vw;height:100vh;overflow:hidden;background:var(--bg);font-family:var(--font),sans-serif;color:var(--black);}
+  .slide{
+    position:absolute;inset:0;
+    display:flex;align-items:center;justify-content:center;
+    padding:56px 72px;background:var(--bg);
+    opacity:0;pointer-events:none;
+    transition:opacity .45s cubic-bezier(.4,0,.2,1),transform .45s cubic-bezier(.4,0,.2,1);
+    transform:translateY(10px) scale(0.993);
+    overflow:hidden;
+  }
+  .slide.active{opacity:1;pointer-events:all;transform:scale(1);}
+  .slide.out{opacity:0;transform:translateY(-10px) scale(0.993);}
+  .slide.section-dark{background:var(--black);}
+  .slide.section-cream{background:var(--card-n);}
+  .slide.section-white{background:var(--card);}
+  .slide.section-blue{background:var(--acc);}
+
+  #nav{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:900;
+       display:flex;align-items:center;gap:10px;
+       background:rgba(255,254,247,.96);border:1px solid rgba(0,0,0,.07);border-radius:100px;
+       padding:8px 18px;backdrop-filter:blur(16px);
+       box-shadow:0 0 0 1px rgba(0,0,0,.03),0 2px 4px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.09);}
+  #nav button{background:none;border:none;color:var(--gray);cursor:pointer;font-size:11px;font-weight:700;
+              font-family:inherit;padding:4px 8px;border-radius:6px;letter-spacing:.04em;transition:all .15s;}
+  #nav button:hover{color:var(--black);background:var(--card-n);}
+  .dots{display:flex;gap:5px;align-items:center;}
+  .dot{width:5px;height:5px;border-radius:50%;background:var(--border);cursor:pointer;transition:all .28s;}
+  .dot.on{width:18px;border-radius:3px;background:var(--acc);box-shadow:0 0 0 2.5px var(--acc-br);}
+
+  #logo{position:fixed;top:18px;right:36px;z-index:900;display:flex;align-items:center;}
+  #ctr{position:fixed;top:26px;left:36px;z-index:900;font-size:11px;color:var(--muted);font-weight:600;letter-spacing:.06em;}
+  #prog{position:fixed;top:0;left:0;height:2px;z-index:999;background:var(--acc);transition:width .45s cubic-bezier(.4,0,.2,1);}
+  #pdf-btn{position:fixed;top:18px;right:152px;z-index:900;background:var(--card);border:1px solid var(--border);border-radius:7px;
+           padding:6px 14px;font-size:11px;font-weight:700;color:var(--gray);cursor:pointer;font-family:inherit;
+           letter-spacing:.05em;transition:all .15s;box-shadow:0 1px 3px rgba(0,0,0,.05);}
+  #pdf-btn:hover{color:var(--acc);border-color:var(--acc-br);}
+}
+
+/* Print */
+@media print {
+  @page{size:1440px 810px;margin:0;}
+  html,body{width:1440px;background:var(--bg)!important;font-family:inherit;
+            -webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  #nav,#ctr,#prog,#pdf-btn,#logo{display:none!important;}
+  .slide-logo{display:block!important;position:absolute;top:24px;right:36px;height:22px;width:auto;z-index:10;}
+  .slide{
+    position:relative!important;opacity:1!important;pointer-events:all!important;transform:none!important;
+    width:1440px;height:810px;
+    display:flex;align-items:center;justify-content:center;
+    padding:56px 72px;
+    page-break-after:always;page-break-inside:avoid;
+    background:var(--bg)!important;overflow:hidden;
+  }
+  .slide.section-dark{background:var(--black)!important;}
+  .slide.section-cream{background:var(--card-n)!important;}
+  .slide.section-white{background:var(--card)!important;}
+  .slide.section-blue{background:var(--acc)!important;}
+  .slide:last-of-type{page-break-after:auto;}
+  .h1,.headline{font-size:56px!important;letter-spacing:-2.5px!important;}
+  .headline-xl{font-size:68px!important;letter-spacing:-3px!important;}
+  .h2{font-size:42px!important;letter-spacing:-1.5px!important;}
+  .h3,.subhead{font-size:30px!important;letter-spacing:-1px!important;}
+  .h4{font-size:18px!important;}
+  .body,.body-lg{font-size:16px!important;}
+  .body-sm{font-size:14px!important;}
+  .stat{font-size:64px!important;}
+  .stat-sm{font-size:38px!important;}
+  .stat-n{font-size:24px!important;}
+  .stat-big{font-size:80px!important;}
+  .stat-big-white{font-size:80px!important;}
+  .stat-med{font-size:48px!important;}
+  *{box-shadow:none!important;text-shadow:none!important;}
+  .card-a{border:1px solid var(--acc-br)!important;}
+  [aria-hidden="true"]{display:none!important;}
+}
+</style>
+</head>
+<body>
+<div id="logo"><img src="anthiva-logo-light.png" alt="Anthiva" style="height:26px;width:auto;"></div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SLIDE 1 — COVER
+     ═══════════════════════════════════════════════════════════════ -->
+<section class="slide" id="s1">
+  <div aria-hidden="true" style="position:absolute;top:-160px;right:-120px;width:640px;height:640px;border-radius:50%;
+       background:radial-gradient(circle at 55% 45%,var(--acc-bg) 0%,transparent 62%);pointer-events:none;"></div>
+  <div aria-hidden="true" style="position:absolute;bottom:-200px;left:-80px;width:500px;height:500px;border-radius:50%;
+       background:radial-gradient(circle at 45% 55%,rgba(26,86,219,.04) 0%,transparent 55%);pointer-events:none;"></div>
+  <img class="slide-logo" src="anthiva-logo-light.png" alt="Anthiva">
+  <div class="inner">
+    <div style="margin-bottom:28px;">
+      <span class="pill pill-a">Anthiva AI</span>
+    </div>
+    <h1 class="headline-xl" style="max-width:1050px; margin-bottom:24px;">
+      Read. Understand. <span class="ta">Act.</span>
+    </h1>
+    <p class="body-lg" style="max-width:640px; margin-bottom:64px;">
+      The trusted intelligence layer for the world's operational knowledge.
+    </p>
+    <div style="display:flex; gap:0; align-items:center;">
+      <div style="padding-right:40px;">
+        <div class="stat-sm" style="color:var(--acc);">500B</div>
+        <div class="body-sm" style="margin-top:4px;">Documents created yearly</div>
+      </div>
+      <div style="width:1px; height:44px; background:var(--border);"></div>
+      <div style="padding:0 40px;">
+        <div class="stat-sm" style="color:var(--acc);">$2.7T</div>
+        <div class="body-sm" style="margin-top:4px;">Annual manual processing cost</div>
+      </div>
+      <div style="width:1px; height:44px; background:var(--border);"></div>
+      <div style="padding-left:40px;">
+        <div class="stat-sm" style="color:var(--acc);">$86B</div>
+        <div class="body-sm" style="margin-top:4px;">TAM by 2030</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SLIDE 2 — MARKET CONTEXT
+     ═══════════════════════════════════════════════════════════════ -->
+<section class="slide section-cream" id="s2">
+  <img class="slide-logo" src="anthiva-logo-light.png" alt="Anthiva">
+  <div class="inner">
+    <div style="margin-bottom:12px;">
+      <span class="lbl">Market Opportunity</span>
+    </div>
+    <h2 class="h2" style="margin-bottom:48px; max-width:900px;">
+      $18B Market Today, <span class="ta">$86B by 2030</span>
+    </h2>
+    <div class="grid2" style="--g:48px;">
+      <div>
+        <p class="body-lg" style="margin-bottom:24px;">
+          Enterprise document processing is fundamentally broken. Organizations generate 500 billion documents per year, yet most are still read by humans.
+        </p>
+        <div class="qbar" style="max-width:480px;">
+          <p class="body-sm" style="font-weight:600; color:var(--ink);">IDP + RAG + AP automation + AI agents converge into one category: <strong style="color:var(--acc);">Operational Intelligence</strong></p>
+        </div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:14px;">
+        <div class="card" style="display:flex; align-items:center; gap:18px; padding:20px 24px;">
+          <div class="stat-med" style="flex-shrink:0;">4.8x</div>
+          <div>
+            <div class="h4" style="font-size:15px;">Market Growth</div>
+            <div class="body-sm">$18B (2025) to $86B (2030) CAGR</div>
+          </div>
+        </div>
+        <div class="card" style="display:flex; align-items:center; gap:20px; padding:20px 24px;">
+          <div class="donut" style="--pct:73%;width:80px;height:80px;flex-shrink:0;" data-value="73%"></div>
+          <div>
+            <div class="h4" style="font-size:15px;">Still Manual</div>
+            <div class="body-sm">Enterprise doc workflows untouched by AI</div>
+          </div>
+        </div>
+        <div class="card" style="display:flex; align-items:center; gap:18px; padding:20px 24px;">
+          <div class="stat-med" style="flex-shrink:0;">3</div>
+          <div>
+            <div class="h4" style="font-size:15px;">Core Verticals</div>
+            <div class="body-sm">Financial services, legal, insurance</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="caption" style="position:absolute;bottom:24px;left:72px;color:var(--muted);">Source: Gartner IDP Market Guide (2025), IDC Worldwide AI Spending Forecast</div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SLIDE 3 — PROBLEM (Human Story)
+     ═══════════════════════════════════════════════════════════════ -->
+<section class="slide" id="s3">
+  <img class="slide-logo" src="anthiva-logo-light.png" alt="Anthiva">
+  <div class="inner">
+    <div style="margin-bottom:12px;">
+      <span class="lbl">The Problem</span>
+    </div>
+    <h2 class="h2" style="margin-bottom:44px; max-width:960px;">
+      40% of Analyst Time Goes to <span class="ta">Finding the Right Clause</span>
+    </h2>
+    <div class="grid3" style="--g:20px;">
+      <div class="card-red" style="padding:28px 24px;">
+        <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px;">
+          <span class="pill pill-red">Financial Services</span>
+        </div>
+        <div class="h4" style="font-size:16px; margin-bottom:8px;">Credit analysts drowning in loan tapes</div>
+        <p class="body-sm">Every underwriting decision starts with 200+ pages of tax returns, bank statements, and appraisals reviewed by hand.</p>
+      </div>
+      <div class="card-red" style="padding:28px 24px;">
+        <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px;">
+          <span class="pill pill-red">Legal</span>
+        </div>
+        <div class="h4" style="font-size:16px; margin-bottom:8px;">Associates buried in contract review</div>
+        <p class="body-sm">Due diligence on a single deal requires cross-referencing thousands of clauses across hundreds of documents.</p>
+      </div>
+      <div class="card-red" style="padding:28px 24px;">
+        <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px;">
+          <span class="pill pill-red">Insurance</span>
+        </div>
+        <div class="h4" style="font-size:16px; margin-bottom:8px;">Claims adjusters re-keying data</div>
+        <p class="body-sm">Policy documents, medical records, and repair estimates manually transcribed into 4 different systems.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SLIDE 4 — PROBLEM DEPTH (Stats)
+     ═══════════════════════════════════════════════════════════════ -->
+<section class="slide section-cream" id="s4">
+  <img class="slide-logo" src="anthiva-logo-light.png" alt="Anthiva">
+  <div class="inner">
+    <div style="margin-bottom:12px;">
+      <span class="lbl">The Cost of Manual Processing</span>
+    </div>
+    <h2 class="h2" style="margin-bottom:48px; max-width:900px;">
+      $2.7 Trillion Spent Annually on Work Machines Should Do
+    </h2>
+    <div class="grid4" style="--g:20px;">
+      <div class="card" style="padding:28px 24px; text-align:center;">
+        <div class="stat" style="color:var(--acc); margin-bottom:8px;">500B</div>
+        <div class="h4" style="font-size:15px; margin-bottom:4px;">Documents per Year</div>
+        <div class="body-sm">Generated by enterprises globally</div>
+      </div>
+      <div class="card" style="padding:28px 24px; text-align:center;">
+        <div class="stat" style="color:var(--acc); margin-bottom:8px;">23%</div>
+        <div class="h4" style="font-size:15px; margin-bottom:4px;">Error Rate</div>
+        <div class="body-sm">In manual data extraction</div>
+      </div>
+      <div class="card" style="padding:28px 24px; text-align:center;">
+        <div class="stat" style="color:var(--acc); margin-bottom:8px;">$340</div>
+        <div class="h4" style="font-size:15px; margin-bottom:4px;">Per Review</div>
+        <div class="body-sm">Fully loaded analyst cost</div>
+      </div>
+      <div class="card" style="padding:28px 24px; text-align:center;">
+        <div class="stat" style="color:var(--acc); margin-bottom:8px;">4-6h</div>
+        <div class="h4" style="font-size:15px; margin-bottom:4px;">Per File</div>
+        <div class="body-sm">Average manual review time</div>
+      </div>
+    </div>
+    <div class="caption" style="position:absolute;bottom:24px;left:72px;color:var(--muted);">Source: McKinsey Global Institute (2025), Deloitte Document Processing Survey</div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SLIDE 5 — SECTION DIVIDER (Dark)
+     ═══════════════════════════════════════════════════════════════ -->
+<section class="slide section-dark inv" id="s5">
+  <img class="slide-logo" src="anthiva-logo-dark.png" alt="Anthiva">
+  <div class="inner" style="text-align:center; display:flex; flex-direction:column; align-items:center;">
+    <div class="section-tag-center">THE ANTHIVA APPROACH</div>
+    <h2 class="h1" style="color:#fff; max-width:960px; margin-bottom:28px;">
+      Documents enter the system.<br>Decisions emerge from it.
+    </h2>
+    <p class="body-lg" style="color:rgba(255,255,255,.45); max-width:520px;">
+      Extract. Analyse. Act. &mdash; Three layers, one intelligence platform.
+    </p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SLIDE 6 — SOLUTION (Extract / Analyse / Act)
+     ═══════════════════════════════════════════════════════════════ -->
+<section class="slide" id="s6">
+  <img class="slide-logo" src="anthiva-logo-light.png" alt="Anthiva">
+  <div class="inner">
+    <div style="margin-bottom:10px;">
+      <span class="eyebrow">The Solution</span>
+    </div>
+    <h2 class="h2" style="margin-bottom:44px; max-width:900px;">
+      Three Layers That Replace <span class="ta">Entire Workflows</span>
+    </h2>
+    <div class="grid3" style="--g:20px;">
+      <div class="card" style="padding:32px 26px; border-top:3px solid var(--acc);">
+        <div style="margin-bottom:16px;">
+          <div class="nbadge" style="background:var(--acc); color:#fff; margin-bottom:14px;">1</div>
+          <div class="h4" style="margin-bottom:6px;">Extract</div>
+        </div>
+        <p class="body-sm" style="margin-bottom:18px;">
+          Agentic vision AI reads any document format &mdash; scanned PDFs, handwritten notes, complex tables. No templates required.
+        </p>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <span class="pill pill-a">Vision AI</span>
+          <span class="pill pill-n">Any Format</span>
+        </div>
+      </div>
+      <div class="card" style="padding:32px 26px; border-top:3px solid var(--acc);">
+        <div style="margin-bottom:16px;">
+          <div class="nbadge" style="background:var(--acc); color:#fff; margin-bottom:14px;">2</div>
+          <div class="h4" style="margin-bottom:6px;">Analyse</div>
+        </div>
+        <p class="body-sm" style="margin-bottom:18px;">
+          Cross-reference against market data, registries &amp; benchmarks. Flag discrepancies and risk signals automatically.
+        </p>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <span class="pill pill-a">Cross-Reference</span>
+          <span class="pill pill-n">Risk Signals</span>
+        </div>
+      </div>
+      <div class="card" style="padding:32px 26px; border-top:3px solid var(--acc);">
+        <div style="margin-bottom:16px;">
+          <div class="nbadge" style="background:var(--acc); color:#fff; margin-bottom:14px;">3</div>
+          <div class="h4" style="margin-bottom:6px;">Act</div>
+        </div>
+        <p class="body-sm" style="margin-bottom:18px;">
+          Automate credit workflows, valuation reports, LTV monitoring, and compliance filings end-to-end.
+        </p>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <span class="pill pill-a">Automate</span>
+          <span class="pill pill-n">Compliance</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SLIDE 7 — HOW IT WORKS (Flow)
+     ═══════════════════════════════════════════════════════════════ -->
+<section class="slide section-cream" id="s7">
+  <img class="slide-logo" src="anthiva-logo-light.png" alt="Anthiva">
+  <div class="inner">
+    <div style="margin-bottom:10px;">
+      <span class="eyebrow">How It Works</span>
+    </div>
+    <h2 class="h2" style="margin-bottom:44px; max-width:900px;">
+      From Raw Document to Decision in <span class="ta">Under 2 Minutes</span>
+    </h2>
+    <div style="display:flex; gap:10px; align-items:stretch;">
+      <div class="fstep" style="background:var(--card);">
+        <div class="nbadge" style="background:var(--acc); color:#fff; margin-bottom:12px;">1</div>
+        <div class="h4" style="font-size:14px; margin-bottom:4px;">Ingest</div>
+        <div class="body-sm" style="font-size:14px;">Upload any file &mdash; PDF, image, email</div>
+      </div>
+      <div class="farrow">&rarr;</div>
+      <div class="fstep" style="background:var(--card);">
+        <div class="nbadge" style="background:var(--acc); color:#fff; margin-bottom:12px;">2</div>
+        <div class="h4" style="font-size:14px; margin-bottom:4px;">Extract</div>
+        <div class="body-sm" style="font-size:14px;">Vision AI reads every field and table</div>
+      </div>
+      <div class="farrow">&rarr;</div>
+      <div class="fstep" style="background:var(--card);">
+        <div class="nbadge" style="background:var(--acc); color:#fff; margin-bottom:12px;">3</div>
+        <div class="h4" style="font-size:14px; margin-bottom:4px;">Analyze</div>
+        <div class="body-sm" style="font-size:14px;">Cross-check against benchmarks</div>
+      </div>
+      <div class="farrow">&rarr;</div>
+      <div class="fstep" style="background:var(--card);">
+        <div class="nbadge" style="background:var(--acc); color:#fff; margin-bottom:12px;">4</div>
+        <div class="h4" style="font-size:14px; margin-bottom:4px;">Act</div>
+        <div class="body-sm" style="font-size:14px;">Generate reports and trigger workflows</div>
+      </div>
+      <div class="farrow">&rarr;</div>
+      <div class="fstep" style="background:var(--card);">
+        <div class="nbadge" style="background:var(--acc); color:#fff; margin-bottom:12px;">5</div>
+        <div class="h4" style="font-size:14px; margin-bottom:4px;">Report</div>
+        <div class="body-sm" style="font-size:14px;">Audit-ready output, every time</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SLIDE 8 — COMPETITIVE LANDSCAPE (Table)
+     ═══════════════════════════════════════════════════════════════ -->
+<section class="slide" id="s8">
+  <img class="slide-logo" src="anthiva-logo-light.png" alt="Anthiva">
+  <div class="inner">
+    <div style="margin-bottom:12px;">
+      <span class="lbl">Competitive Landscape</span>
+    </div>
+    <h2 class="h2" style="margin-bottom:36px; max-width:900px;">
+      Only Anthiva Covers the Full Stack
+    </h2>
+    <div class="card" style="padding:0; overflow:hidden;">
+      <table class="comp-table">
+        <thead>
+          <tr>
+            <th style="width:28%;">Capability</th>
+            <th style="width:18%;">Anthiva</th>
+            <th style="width:18%;">Reducto</th>
+            <th style="width:18%;">Hebbia</th>
+            <th style="width:18%;">Harvey</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Multi-format extraction</td>
+            <td><span class="cd on"></span></td>
+            <td><span class="cd on"></span></td>
+            <td><span class="cd"></span></td>
+            <td><span class="cd"></span></td>
+          </tr>
+          <tr>
+            <td>Cross-reference analysis</td>
+            <td><span class="cd on"></span></td>
+            <td><span class="cd"></span></td>
+            <td><span class="cd on"></span></td>
+            <td><span class="cd half"></span></td>
+          </tr>
+          <tr>
+            <td>Workflow automation</td>
+            <td><span class="cd on"></span></td>
+            <td><span class="cd"></span></td>
+            <td><span class="cd"></span></td>
+            <td><span class="cd half"></span></td>
+          </tr>
+          <tr>
+            <td>Multi-vertical coverage</td>
+            <td><span class="cd on"></span></td>
+            <td><span class="cd half"></span></td>
+            <td><span class="cd half"></span></td>
+            <td><span class="cd"></span></td>
+          </tr>
+          <tr>
+            <td>On-prem deployment</td>
+            <td><span class="cd on"></span></td>
+            <td><span class="cd"></span></td>
+            <td><span class="cd"></span></td>
+            <td><span class="cd"></span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div style="display:flex; gap:20px; margin-top:16px; align-items:center;">
+      <div style="display:flex; align-items:center; gap:6px;"><span class="cd on"></span><span class="caption">Full support</span></div>
+      <div style="display:flex; align-items:center; gap:6px;"><span class="cd half"></span><span class="caption">Partial</span></div>
+      <div style="display:flex; align-items:center; gap:6px;"><span class="cd"></span><span class="caption">Not available</span></div>
+      <div style="flex:1;"></div>
+      <span class="caption">Reducto: $108M raised &bull; Hebbia: $700M &bull; Harvey: $8-11B valuation</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SLIDE 9 — PROOF (Stats)
+     ═══════════════════════════════════════════════════════════════ -->
+<section class="slide section-dark inv" id="s9">
+  <img class="slide-logo" src="anthiva-logo-dark.png" alt="Anthiva">
+  <div class="inner">
+    <div style="margin-bottom:12px;">
+      <span class="lbl" style="color:rgba(255,255,255,.38);">Performance</span>
+    </div>
+    <h2 class="h2" style="color:#fff; margin-bottom:52px; max-width:800px;">
+      Built for Enterprise-Grade Accuracy
+    </h2>
+    <div class="grid3" style="--g:20px;">
+      <div class="card-dk" style="padding:36px 28px; text-align:center;">
+        <div class="stat-big-white" style="margin-bottom:10px;">99.7%</div>
+        <div class="h4" style="color:#fff; margin-bottom:4px;">Extraction Accuracy</div>
+        <div class="body-sm" style="color:rgba(255,255,255,.4);">Across 50+ document types</div>
+      </div>
+      <div class="card-dk" style="padding:36px 28px; text-align:center;">
+        <div class="stat-big-white" style="margin-bottom:10px;">10x</div>
+        <div class="h4" style="color:#fff; margin-bottom:4px;">Faster Than Manual</div>
+        <div class="body-sm" style="color:rgba(255,255,255,.4);">Average processing speedup</div>
+      </div>
+      <div class="card-dk" style="padding:36px 28px; text-align:center;">
+        <div class="stat-big-white" style="margin-bottom:10px;">&lt;2m</div>
+        <div class="h4" style="color:#fff; margin-bottom:4px;">Per Document</div>
+        <div class="body-sm" style="color:rgba(255,255,255,.4);">End-to-end processing time</div>
+      </div>
+    </div>
+    <div class="caption" style="position:absolute;bottom:24px;left:72px;color:rgba(255,255,255,.4);">Source: Internal benchmarks across 50+ document types, Q4 2025</div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SLIDE 10 — QUOTE
+     ═══════════════════════════════════════════════════════════════ -->
+<section class="slide" id="s10">
+  <img class="slide-logo" src="anthiva-logo-light.png" alt="Anthiva">
+  <div class="inner" style="display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center;">
+    <div style="margin-bottom:40px;">
+      <span class="pill pill-a">Client Testimonial</span>
+    </div>
+    <div class="big-quote" style="max-width:900px; text-align:left; margin-bottom:36px;">
+      &ldquo;We replaced a 12-person document review team with Anthiva. Not because we wanted fewer people &mdash; because we needed them making decisions, not reading PDFs.&rdquo;
+    </div>
+    <div style="display:flex; align-items:center; gap:16px;">
+      <div style="width:48px; height:48px; border-radius:50%; background:var(--acc-bg); border:1px solid var(--acc-br); display:flex; align-items:center; justify-content:center;">
+        <span style="font-size:16px; font-weight:800; color:var(--acc);">HC</span>
+      </div>
+      <div style="text-align:left;">
+        <div style="font-size:14px; font-weight:700; color:var(--ink);">Head of Credit</div>
+        <div class="body-sm">Top-10 US Bank</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SLIDE 11 — IMPACT (ROI)
+     ═══════════════════════════════════════════════════════════════ -->
+<section class="slide section-cream" id="s11">
+  <img class="slide-logo" src="anthiva-logo-light.png" alt="Anthiva">
+  <div class="inner">
+    <div style="margin-bottom:12px;">
+      <span class="lbl">Impact</span>
+    </div>
+    <h2 class="h2" style="margin-bottom:48px; max-width:900px;">
+      Anthiva Pays for Itself in <span class="ta">90 Days</span>
+    </h2>
+    <div class="grid3" style="--g:20px;">
+      <div class="card" style="padding:32px 26px;">
+        <div class="stat-big" style="margin-bottom:8px;">10x</div>
+        <div class="h4" style="margin-bottom:4px;">Faster Processing</div>
+        <div class="body-sm" style="margin-bottom:16px;">From days to hours per file</div>
+        <div class="bar"><div class="fill" style="width:92%;"></div></div>
+        <div class="caption" style="margin-top:6px;">92% time reduction</div>
+      </div>
+      <div class="card" style="padding:32px 26px;">
+        <div class="stat-big" style="margin-bottom:8px;">67%</div>
+        <div class="h4" style="margin-bottom:4px;">Cost Reduction</div>
+        <div class="body-sm" style="margin-bottom:16px;">Per-file processing cost</div>
+        <div class="bar"><div class="fill" style="width:67%;"></div></div>
+        <div class="caption" style="margin-top:6px;">$340 &rarr; $112 per file</div>
+      </div>
+      <div class="card" style="padding:32px 26px;">
+        <div class="stat-big" style="margin-bottom:8px;">$2.1M</div>
+        <div class="h4" style="margin-bottom:4px;">Annual Savings</div>
+        <div class="body-sm" style="margin-bottom:16px;">Average mid-market enterprise</div>
+        <div class="bar"><div class="fill" style="width:100%;"></div></div>
+        <div class="caption" style="margin-top:6px;">Based on 6,000 files/year</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SLIDE 12 — CTA
+     ═══════════════════════════════════════════════════════════════ -->
+<section class="slide" id="s12">
+  <div aria-hidden="true" style="position:absolute;top:-160px;right:-120px;width:640px;height:640px;border-radius:50%;
+       background:radial-gradient(circle at 55% 45%,var(--acc-bg) 0%,transparent 62%);pointer-events:none;"></div>
+  <div aria-hidden="true" style="position:absolute;bottom:-200px;left:-80px;width:500px;height:500px;border-radius:50%;
+       background:radial-gradient(circle at 45% 55%,rgba(26,86,219,.04) 0%,transparent 55%);pointer-events:none;"></div>
+  <img class="slide-logo" src="anthiva-logo-light.png" alt="Anthiva">
+  <div class="inner" style="text-align:center; display:flex; flex-direction:column; align-items:center; justify-content:center;">
+    <div style="margin-bottom:24px;">
+      <span class="lbl">Get Started</span>
+    </div>
+    <h2 class="h2" style="max-width:800px; margin-bottom:12px;">
+      Ready to Transform Your<br>Document Workflows?
+    </h2>
+    <p class="body-lg" style="max-width:520px; margin-bottom:40px;">
+      Extract. Analyse. Act. &mdash; One intelligence layer for every document in your pipeline.
+    </p>
+    <div class="card-a" style="display:inline-flex; align-items:center; gap:24px; padding:20px 40px; border-radius:12px; margin-bottom:40px;">
+      <span class="h4" style="color:var(--acc); font-size:18px;">Request a Demo</span>
+      <div style="width:1px; height:28px; background:var(--acc-br);"></div>
+      <span class="pill pill-a" style="font-size:13px; padding:6px 16px;">anthiva.ai</span>
+    </div>
+    <div class="hr" style="max-width:600px; width:100%; margin-bottom:24px;"></div>
+    <div style="display:flex; gap:40px; align-items:center; justify-content:center;">
+      <div style="display:flex; align-items:center; gap:8px;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--gray)" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        <span class="body-sm">dheeraj@anthiva.ai</span>
+      </div>
+      <div style="display:flex; align-items:center; gap:8px;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--gray)" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+        <span class="body-sm">anthiva.ai</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Navigation -->
+<div id="nav">
+  <button onclick="go(-1)">PREV</button>
+  <div class="dots" id="dots"></div>
+  <button onclick="go(1)">NEXT</button>
+</div>
+<div id="ctr"><span id="cn">01</span> / <span id="tt">12</span></div>
+<div id="prog"></div>
+<button id="pdf-btn" onclick="window.print()">PDF</button>
+
+<script>
+const S=document.querySelectorAll('.slide'),N=S.length;
+let c=0;
+function show(i){
+  S.forEach((s,j)=>{s.classList.remove('active','out');if(j<i)s.classList.add('out');if(j===i)s.classList.add('active');});
+  document.getElementById('cn').textContent=String(i+1).padStart(2,'0');
+  document.getElementById('prog').style.width=((i+1)/N*100)+'%';
+  document.querySelectorAll('.dot').forEach((d,j)=>{d.classList.toggle('on',j===i);});
+  c=i;
+}
+function go(d){show(Math.max(0,Math.min(N-1,c+d)));}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' ')go(1);
+  if(e.key==='ArrowLeft')go(-1);
+});
+const dotsEl=document.getElementById('dots');
+for(let i=0;i<N;i++){const d=document.createElement('div');d.className='dot'+(i===0?' on':'');d.onclick=()=>show(i);dotsEl.appendChild(d);}
+document.getElementById('tt').textContent=String(N).padStart(2,'0');
+show(0);
+</script>
+
+</body>
+</html>

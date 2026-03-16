@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1440">
+<title>Anthiva AI — Brand Guidelines 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#0F0B1E; --black:#F0ECF8; --ink:#D4CCE8; --gray:#8B82A0; --muted:#5A5270;
+  --border:rgba(255,255,255,.08); --card:rgba(255,255,255,.05); --card-n:rgba(255,255,255,.03);
+  --acc:#1A56DB; --acc-bg:rgba(26,86,219,.1); --acc-br:rgba(26,86,219,.2);
+  --red:#C8291C; --green:#16A34A;
+  --font:'Space Grotesk';
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:var(--font),'Inter',sans-serif;color:var(--black);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;}
+.inner{max-width:1296px;width:100%;}
+
+/* Typography */
+.h1{font-size:clamp(52px,5.2vw,76px);font-weight:700;letter-spacing:-2.5px;line-height:1.05;color:var(--black);}
+.h2{font-size:clamp(36px,3.6vw,52px);font-weight:700;letter-spacing:-1.5px;line-height:1.1;color:var(--black);}
+.h3{font-size:clamp(26px,2.8vw,38px);font-weight:600;letter-spacing:-1px;line-height:1.15;color:var(--black);}
+.h4{font-size:clamp(16px,1.6vw,22px);font-weight:700;letter-spacing:-0.3px;line-height:1.25;color:var(--black);}
+.body{font-size:16px;font-weight:400;line-height:1.7;color:var(--gray);}
+.body-sm{font-size:14px;font-weight:400;line-height:1.6;color:var(--gray);}
+.body-lg{font-size:18px;font-weight:400;line-height:1.75;color:var(--gray);}
+.lbl,.eyebrow{font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--acc);}
+.caption{font-size:11px;font-weight:600;letter-spacing:0.5px;color:var(--muted);}
+.stat{font-size:clamp(44px,5.2vw,70px);font-weight:700;letter-spacing:-3px;line-height:1;color:var(--black);}
+.stat-sm{font-size:clamp(26px,2.8vw,38px);font-weight:700;letter-spacing:-1.5px;line-height:1;color:var(--black);}
+.headline-xl{font-size:clamp(48px,5.5vw,76px);font-weight:700;letter-spacing:-4px;line-height:1.02;color:var(--black);}
+
+/* Utility */
+.ta{color:var(--acc);}
+.inv .h1,.inv .h2,.inv .h3,.inv .h4{color:#fff;}
+.inv .body,.inv .body-sm,.inv .body-lg{color:rgba(255,255,255,.55);}
+.inv .lbl,.inv .eyebrow{color:rgba(255,255,255,.38);}
+.inv .caption{color:rgba(255,255,255,.4);}
+
+/* Components */
+.card{background:var(--card);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:22px;box-shadow:0 0 0 1px rgba(255,255,255,.04),0 1px 2px rgba(0,0,0,.2),0 4px 12px rgba(0,0,0,.15),0 16px 40px rgba(0,0,0,.2);}
+.card-n{background:var(--card-n);border:1px solid var(--border);border-radius:14px;padding:22px;}
+.card-a{background:var(--acc-bg);border:1px solid var(--acc-br);border-radius:14px;padding:22px;}
+.card-dk{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:22px;}
+.pill{display:inline-flex;align-items:center;padding:4px 12px;border-radius:100px;font-size:11px;font-weight:600;letter-spacing:.02em;}
+.pill-a{background:var(--acc-bg);color:var(--acc);border:1px solid var(--acc-br);}
+.pill-n{background:var(--card-n);color:var(--gray);border:1px solid var(--border);}
+.pill-k{background:var(--black);color:var(--bg);}
+.pill-w{background:rgba(255,255,255,.15);color:rgba(255,255,255,.9);border:1px solid rgba(255,255,255,.2);}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:var(--g,40px);}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--g,20px);}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--g,20px);}
+.hr{height:1px;background:linear-gradient(90deg,transparent,var(--border) 15%,var(--border) 85%,transparent);}
+.hr-white{height:1px;background:rgba(255,255,255,.12);}
+.nbadge{width:24px;height:24px;border-radius:50%;background:var(--acc);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;flex-shrink:0;}
+.section-tag{display:inline-flex;align-items:center;gap:10px;font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted);margin-bottom:36px;}
+.section-tag::before,.section-tag::after{content:'';display:block;height:1px;width:32px;background:var(--border);}
+.section-tag-center{display:flex;align-items:center;justify-content:center;gap:10px;font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:36px;}
+.section-tag-center::before,.section-tag-center::after{content:'';display:block;height:1px;width:32px;background:rgba(255,255,255,.15);}
+.bar{height:4px;border-radius:4px;background:var(--border);margin-top:5px;overflow:hidden;}
+.fill{height:100%;border-radius:4px;background:var(--acc);}
+
+/* Section variants */
+.section-light{background:var(--bg);}
+.section-dark{background:#080510;}
+.section-cream{background:var(--card-n);}
+.section-accent{background:var(--acc);}
+.section-mid{background:#161028;}
+
+/* Slide logo */
+.slide-logo{position:absolute;top:24px;right:36px;height:22px;width:auto;z-index:10;}
+
+/* Swatch component */
+.swatch{border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,.1);}
+.swatch-color{height:72px;width:100%;}
+.swatch-info{padding:12px 14px;background:rgba(255,255,255,.04);}
+.swatch-name{font-size:12px;font-weight:700;color:var(--black);margin-bottom:2px;}
+.swatch-hex{font-size:11px;font-weight:500;color:var(--gray);font-family:'Space Grotesk',monospace;}
+
+/* Type scale demo */
+.type-row{display:flex;align-items:baseline;gap:24px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.06);}
+.type-row:last-child{border-bottom:none;}
+.type-meta{width:120px;flex-shrink:0;font-size:11px;font-weight:600;color:var(--muted);font-family:'Space Grotesk',monospace;}
+
+/* Do/Don't */
+.do-card{border-radius:14px;padding:20px;border:1px solid rgba(26,86,219,.3);background:rgba(26,86,219,.06);}
+.dont-card{border-radius:14px;padding:20px;border:1px solid rgba(200,41,28,.3);background:rgba(200,41,28,.06);}
+.do-label{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--acc);margin-bottom:10px;}
+.dont-label{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--red);margin-bottom:10px;}
+
+/* ==================== SCROLL MODE ==================== */
+@media screen {
+  body{background:#707070;padding:20px 0;}
+  section.slide{
+    width:1440px;height:810px;margin:0 auto 20px;
+    background:var(--bg);position:relative;overflow:hidden;
+    box-shadow:0 2px 8px rgba(0,0,0,.1),0 20px 60px rgba(0,0,0,.2);
+    display:flex;align-items:center;justify-content:center;
+    padding:56px 72px;
+  }
+  section.slide.section-dark{background:#080510;}
+  section.slide.section-mid{background:#161028;}
+  section.slide.section-accent{background:var(--acc);}
+}
+
+/* ==================== PRINT ==================== */
+@media print {
+  @page{size:1440px 810px;margin:0;}
+  html,body{width:1440px;background:var(--bg)!important;font-family:inherit;
+            -webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  #print-btn{display:none!important;}
+  .slide-logo{display:block!important;position:absolute;top:24px;right:36px;height:22px;width:auto;z-index:10;}
+  .slide{
+    position:relative!important;opacity:1!important;pointer-events:all!important;transform:none!important;
+    width:1440px;height:810px;
+    display:flex;align-items:center;justify-content:center;
+    padding:56px 72px;
+    page-break-after:always;page-break-inside:avoid;
+    background:var(--bg)!important;overflow:hidden;
+  }
+  .slide.section-dark{background:#080510!important;}
+  .slide.section-mid{background:#161028!important;}
+  .slide.section-accent{background:var(--acc)!important;}
+  .slide:last-of-type{page-break-after:auto;}
+  .h1,.headline{font-size:56px!important;letter-spacing:-2.5px!important;}
+  .headline-xl{font-size:68px!important;letter-spacing:-3px!important;}
+  .h2{font-size:42px!important;letter-spacing:-1.5px!important;}
+  .h3{font-size:30px!important;letter-spacing:-1px!important;}
+  .h4{font-size:18px!important;}
+  .body,.body-lg{font-size:16px!important;}
+  .body-sm{font-size:14px!important;}
+  .stat{font-size:64px!important;}
+  .stat-sm{font-size:38px!important;}
+  *{box-shadow:none!important;text-shadow:none!important;}
+  .card-a{border:1px solid var(--acc-br)!important;}
+  [aria-hidden="true"]{display:none!important;}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SLIDE 1 — COVER
+     ═══════════════════════════════════════════════════════════════ -->
+<section class="slide section-light" id="s1">
+  <div aria-hidden="true" style="position:absolute;top:-200px;right:-160px;width:700px;height:700px;border-radius:50%;
+       background:radial-gradient(circle at 50% 50%,rgba(26,86,219,.12) 0%,transparent 60%);pointer-events:none;"></div>
+  <div aria-hidden="true" style="position:absolute;bottom:-180px;left:-100px;width:500px;height:500px;border-radius:50%;
+       background:radial-gradient(circle at 50% 50%,rgba(26,86,219,.06) 0%,transparent 55%);pointer-events:none;"></div>
+  <img class="slide-logo" src="anthiva-logo-dark.png" alt="Anthiva">
+  <div class="inner" style="display:flex;flex-direction:column;justify-content:center;">
+    <div style="margin-bottom:48px;">
+      <span class="lbl" style="letter-spacing:4px;">Brand Guidelines</span>
+    </div>
+    <h1 class="headline-xl" style="max-width:1000px;margin-bottom:0;line-height:1.0;font-size:clamp(56px,6.2vw,84px);">
+      Anthiva Brand<br>System 2026
+    </h1>
+    <div style="height:2px;width:80px;background:var(--acc);margin:48px 0 28px;"></div>
+    <div style="display:flex;align-items:center;gap:32px;">
+      <p class="body" style="letter-spacing:.3px;font-weight:500;color:var(--muted);font-size:14px;">Version 1.0 &middot; March 2026</p>
+      <span class="pill pill-a" style="font-size:10px;">Confidential</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SLIDE 2 — BRAND STORY
+     ═══════════════════════════════════════════════════════════════ -->
+<section class="slide section-mid" id="s2">
+  <img class="slide-logo" src="anthiva-logo-dark.png" alt="Anthiva">
+  <div class="inner">
+    <div class="section-tag" style="color:var(--acc);">Brand Story</div>
+    <div class="grid2" style="--g:64px;">
+      <div>
+        <h2 class="h2" style="margin-bottom:24px;max-width:520px;">
+          The Trusted Intelligence Layer for Operational Knowledge
+        </h2>
+        <div style="height:2px;width:48px;background:var(--acc);margin-bottom:24px;"></div>
+        <p class="body-lg" style="max-width:440px;margin-bottom:24px;">
+          Anthiva exists to transform the 80% of enterprise data trapped in unstructured documents into actionable intelligence.
+        </p>
+        <p class="body" style="max-width:440px;">
+          Our brand reflects precision, trust, and the quiet confidence of infrastructure that simply works.
+        </p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div class="card-dk" style="padding:28px;border-left:3px solid var(--acc);">
+          <div class="lbl" style="margin-bottom:10px;font-size:10px;">Mission</div>
+          <p class="body-sm" style="color:var(--ink);">Make every document machine-readable, every insight actionable, every workflow autonomous.</p>
+        </div>
+        <div class="card-dk" style="padding:28px;border-left:3px solid var(--acc);">
+          <div class="lbl" style="margin-bottom:10px;font-size:10px;">Vision</div>
+          <p class="body-sm" style="color:var(--ink);">A world where documents enter the system and decisions emerge from it.</p>
+        </div>
+        <div class="card-dk" style="padding:28px;border-left:3px solid var(--acc);">
+          <div class="lbl" style="margin-bottom:10px;font-size:10px;">Tagline</div>
+          <p class="body-sm" style="color:var(--ink);font-weight:600;">Extract. Analyze. Act.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SLIDE 3 — BRAND VALUES
+     ═══════════════════════════════════════════════════════════════ -->
+<section class="slide section-light" id="s3">
+  <img class="slide-logo" src="anthiva-logo-dark.png" alt="Anthiva">
+  <div class="inner">
+    <div class="section-tag" style="color:var(--acc);">Brand Values</div>
+    <h2 class="h2" style="margin-bottom:40px;max-width:700px;">
+      Four Principles That Shape Every Decision
+    </h2>
+    <div class="grid4" style="--g:16px;">
+      <div class="card" style="padding:28px 22px;border-top:3px solid var(--acc);display:flex;flex-direction:column;min-height:220px;">
+        <div style="width:40px;height:40px;border-radius:10px;background:var(--acc-bg);border:1px solid var(--acc-br);display:flex;align-items:center;justify-content:center;margin-bottom:18px;">
+          <span style="font-size:18px;color:var(--acc);font-weight:700;">01</span>
+        </div>
+        <div class="h4" style="margin-bottom:8px;font-size:16px;">Precision</div>
+        <p class="body-sm" style="flex:1;">Every pixel, every word, every interaction reflects exactness. We never approximate.</p>
+      </div>
+      <div class="card" style="padding:28px 22px;border-top:3px solid var(--acc);display:flex;flex-direction:column;min-height:220px;">
+        <div style="width:40px;height:40px;border-radius:10px;background:var(--acc-bg);border:1px solid var(--acc-br);display:flex;align-items:center;justify-content:center;margin-bottom:18px;">
+          <span style="font-size:18px;color:var(--acc);font-weight:700;">02</span>
+        </div>
+        <div class="h4" style="margin-bottom:8px;font-size:16px;">Trust</div>
+        <p class="body-sm" style="flex:1;">Enterprise clients entrust us with critical data. Our brand must embody reliability at every touchpoint.</p>
+      </div>
+      <div class="card" style="padding:28px 22px;border-top:3px solid var(--acc);display:flex;flex-direction:column;min-height:220px;">
+        <div style="width:40px;height:40px;border-radius:10px;background:var(--acc-bg);border:1px solid var(--acc-br);display:flex;align-items:center;justify-content:center;margin-bottom:18px;">
+          <span style="font-size:18px;color:var(--acc);font-weight:700;">03</span>
+        </div>
+        <div class="h4" style="margin-bottom:8px;font-size:16px;">Clarity</div>
+        <p class="body-sm" style="flex:1;">We transform complexity into understanding. Our communications are direct, structured, and free of jargon.</p>
+      </div>
+      <div class="card" style="padding:28px 22px;border-top:3px solid var(--acc);display:flex;flex-direction:column;min-height:220px;">
+        <div style="width:40px;height:40px;border-radius:10px;background:var(--acc-bg);border:1px solid var(--acc-br);display:flex;align-items:center;justify-content:center;margin-bottom:18px;">
+          <span style="font-size:18px;color:var(--acc);font-weight:700;">04</span>
+        </div>
+        <div class="h4" style="margin-bottom:8px;font-size:16px;">Intelligence</div>
+        <p class="body-sm" style="flex:1;">Not artificial intelligence as a buzzword, but genuine comprehension that drives action.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SLIDE 4 — BRAND VOICE
+     ═══════════════════════════════════════════════════════════════ -->
+<section class="slide section-mid" id="s4">
+  <img class="slide-logo" src="anthiva-logo-dark.png" alt="Anthiva">
+  <div class="inner">
+    <div class="section-tag" style="color:var(--acc);">Brand Voice</div>
+    <div class="grid2" style="--g:56px;">
+      <div>
+        <h2 class="h2" style="margin-bottom:20px;max-width:500px;">
+          Confident, Never Arrogant. Technical, Never Cold.
+        </h2>
+        <div style="height:2px;width:48px;background:var(--acc);margin-bottom:20px;"></div>
+        <p class="body" style="max-width:440px;margin-bottom:28px;">
+          Anthiva speaks like a trusted advisor: authoritative on substance, warm in delivery, always precise.
+        </p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <span class="pill pill-a">Authoritative</span>
+          <span class="pill pill-a">Precise</span>
+          <span class="pill pill-a">Forward-looking</span>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <div class="do-card">
+          <div class="do-label">Do say</div>
+          <p class="body-sm" style="color:var(--ink);">"Anthiva reads, understands, and acts on your documents automatically."</p>
+        </div>
+        <div class="dont-card">
+          <div class="dont-label">Don't say</div>
+          <p class="body-sm" style="color:var(--ink);">"Our AI-powered NLP/OCR platform leverages cutting-edge machine learning..."</p>
+        </div>
+        <div class="do-card">
+          <div class="do-label">Do say</div>
+          <p class="body-sm" style="color:var(--ink);">"Operational intelligence infrastructure for the enterprise."</p>
+        </div>
+        <div class="dont-card">
+          <div class="dont-label">Don't say</div>
+          <p class="body-sm" style="color:var(--ink);">"A document intelligence platform for processing files."</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SLIDE 5 — LOGO SYSTEM
+     ═══════════════════════════════════════════════════════════════ -->
+<section class="slide section-light" id="s5">
+  <img class="slide-logo" src="anthiva-logo-dark.png" alt="Anthiva">
+  <div class="inner">
+    <div class="section-tag" style="color:var(--acc);">Logo System</div>
+    <h2 class="h2" style="margin-bottom:40px;max-width:800px;">
+      Three Elements, One Identity
+    </h2>
+    <div class="grid3" style="--g:24px;">
+      <div class="card" style="padding:32px 24px;text-align:center;min-height:260px;display:flex;flex-direction:column;align-items:center;">
+        <!-- Asterisk mark -->
+        <div style="width:80px;height:80px;display:flex;align-items:center;justify-content:center;margin-bottom:20px;">
+          <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+            <line x1="32" y1="4" x2="32" y2="60" stroke="#D4CCE8" stroke-width="5" stroke-linecap="round"/>
+            <line x1="7.7" y1="18" x2="56.3" y2="46" stroke="#D4CCE8" stroke-width="5" stroke-linecap="round"/>
+            <line x1="7.7" y1="46" x2="56.3" y2="18" stroke="#D4CCE8" stroke-width="5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="h4" style="margin-bottom:6px;font-size:15px;">6-Point Asterisk</div>
+        <p class="body-sm">Dark charcoal mark. Represents convergence of data streams into unified intelligence.</p>
+      </div>
+      <div class="card" style="padding:32px 24px;text-align:center;min-height:260px;display:flex;flex-direction:column;align-items:center;">
+        <!-- Red bracket -->
+        <div style="width:80px;height:80px;display:flex;align-items:center;justify-content:flex-end;padding-right:8px;margin-bottom:20px;">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+            <path d="M4 4 L36 4 L36 36" stroke="#C8291C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          </svg>
+        </div>
+        <div class="h4" style="margin-bottom:6px;font-size:15px;">Red L-Bracket</div>
+        <p class="body-sm">Positioned top-right. Signifies precision framing &mdash; capturing and containing critical information.</p>
+      </div>
+      <div class="card" style="padding:32px 24px;text-align:center;min-height:260px;display:flex;flex-direction:column;align-items:center;">
+        <!-- Wordmark -->
+        <div style="width:80px;height:80px;display:flex;align-items:center;justify-content:center;margin-bottom:20px;">
+          <span style="font-family:'Inter',sans-serif;font-size:28px;font-weight:800;letter-spacing:-1px;color:var(--black);">Anthiva</span>
+        </div>
+        <div class="h4" style="margin-bottom:6px;font-size:15px;">Wordmark</div>
+        <p class="body-sm">Inter 800. Clean geometric letterforms with tight tracking. Always used alongside the mark.</p>
+      </div>
+    </div>
+    <div style="margin-top:28px;padding:18px 24px;background:var(--acc-bg);border:1px solid var(--acc-br);border-radius:10px;display:flex;align-items:center;gap:16px;">
+      <span class="lbl" style="font-size:10px;flex-shrink:0;">Clear Space</span>
+      <p class="body-sm" style="color:var(--ink);">Minimum clear space equals the height of the "A" in the wordmark on all sides. Never crowd the logo.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SLIDE 6 — LOGO USAGE
+     ═══════════════════════════════════════════════════════════════ -->
+<section class="slide section-dark" id="s6">
+  <img class="slide-logo" src="anthiva-logo-dark.png" alt="Anthiva">
+  <div class="inner">
+    <div class="section-tag" style="color:var(--acc);">Logo Usage</div>
+    <h2 class="h2" style="margin-bottom:36px;max-width:700px;color:#fff;">
+      Protect the Mark at Every Scale
+    </h2>
+    <div class="grid2" style="--g:24px;">
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <div class="do-card" style="display:flex;align-items:flex-start;gap:14px;">
+          <span style="font-size:18px;color:var(--acc);font-weight:700;flex-shrink:0;line-height:1.3;">&#10003;</span>
+          <div>
+            <p class="body-sm" style="color:var(--ink);font-weight:600;margin-bottom:4px;">Use on dark backgrounds</p>
+            <p class="body-sm">Light logo variant (anthiva-logo-dark.png) on dark surfaces.</p>
+          </div>
+        </div>
+        <div class="do-card" style="display:flex;align-items:flex-start;gap:14px;">
+          <span style="font-size:18px;color:var(--acc);font-weight:700;flex-shrink:0;line-height:1.3;">&#10003;</span>
+          <div>
+            <p class="body-sm" style="color:var(--ink);font-weight:600;margin-bottom:4px;">Use on light backgrounds</p>
+            <p class="body-sm">Dark logo variant (anthiva-logo-light.png) on light surfaces.</p>
+          </div>
+        </div>
+        <div class="do-card" style="display:flex;align-items:flex-start;gap:14px;">
+          <span style="font-size:18px;color:var(--acc);font-weight:700;flex-shrink:0;line-height:1.3;">&#10003;</span>
+          <div>
+            <p class="body-sm" style="color:var(--ink);font-weight:600;margin-bottom:4px;">Maintain proportions</p>
+            <p class="body-sm">Scale uniformly. Minimum size: 24px height for digital, 10mm for print.</p>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <div class="dont-card" style="display:flex;align-items:flex-start;gap:14px;">
+          <span style="font-size:18px;color:var(--red);font-weight:700;flex-shrink:0;line-height:1.3;">&#10007;</span>
+          <div>
+            <p class="body-sm" style="color:var(--ink);font-weight:600;margin-bottom:4px;">Never rotate or skew</p>
+            <p class="body-sm">The logo must always appear level and undistorted.</p>
+          </div>
+        </div>
+        <div class="dont-card" style="display:flex;align-items:flex-start;gap:14px;">
+          <span style="font-size:18px;color:var(--red);font-weight:700;flex-shrink:0;line-height:1.3;">&#10007;</span>
+          <div>
+            <p class="body-sm" style="color:var(--ink);font-weight:600;margin-bottom:4px;">Never recolor the mark</p>
+            <p class="body-sm">The red bracket is always #C8291C. The asterisk is always dark charcoal or white.</p>
+          </div>
+        </div>
+        <div class="dont-card" style="display:flex;align-items:flex-start;gap:14px;">
+          <span style="font-size:18px;color:var(--red);font-weight:700;flex-shrink:0;line-height:1.3;">&#10007;</span>
+          <div>
+            <p class="body-sm" style="color:var(--ink);font-weight:600;margin-bottom:4px;">Never add effects</p>
+            <p class="body-sm">No drop shadows, gradients, outlines, or glow effects on the logo.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SLIDE 7 — COLOR SYSTEM (CSS VISUALIZATION)
+     ═══════════════════════════════════════════════════════════════ -->
+<section class="slide section-light" id="s7">
+  <img class="slide-logo" src="anthiva-logo-dark.png" alt="Anthiva">
+  <div class="inner">
+    <div class="section-tag" style="color:var(--acc);">Color System</div>
+    <h2 class="h2" style="margin-bottom:32px;max-width:700px;">
+      Five Primary Tokens Define the Entire Palette
+    </h2>
+    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:28px;">
+      <!-- Swatch 1 -->
+      <div class="swatch">
+        <div class="swatch-color" style="background:#FFFEF7;"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Warm White</div>
+          <div class="swatch-hex">#FFFEF7</div>
+        </div>
+      </div>
+      <!-- Swatch 2 -->
+      <div class="swatch">
+        <div class="swatch-color" style="background:#101010;"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Anthiva Black</div>
+          <div class="swatch-hex">#101010</div>
+        </div>
+      </div>
+      <!-- Swatch 3 -->
+      <div class="swatch">
+        <div class="swatch-color" style="background:#1A56DB;"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Blue Accent</div>
+          <div class="swatch-hex">#1A56DB</div>
+        </div>
+      </div>
+      <!-- Swatch 4 -->
+      <div class="swatch">
+        <div class="swatch-color" style="background:#C8291C;"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Logo Red</div>
+          <div class="swatch-hex">#C8291C</div>
+        </div>
+      </div>
+      <!-- Swatch 5 -->
+      <div class="swatch">
+        <div class="swatch-color" style="background:#E8E8E4;"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Border</div>
+          <div class="swatch-hex">#E8E8E4</div>
+        </div>
+      </div>
+    </div>
+    <div class="grid2" style="--g:24px;">
+      <div class="card-dk" style="padding:20px 22px;">
+        <div class="lbl" style="font-size:10px;margin-bottom:12px;">Semantic — Success</div>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div style="width:36px;height:36px;border-radius:8px;background:#16A34A;flex-shrink:0;"></div>
+          <div>
+            <p class="body-sm" style="font-weight:600;color:var(--ink);">Green &middot; #16A34A</p>
+            <p style="font-size:11px;color:var(--muted);">Confirmations, positive states, growth</p>
+          </div>
+        </div>
+      </div>
+      <div class="card-dk" style="padding:20px 22px;">
+        <div class="lbl" style="font-size:10px;margin-bottom:12px;">Semantic — Danger</div>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div style="width:36px;height:36px;border-radius:8px;background:#C8291C;flex-shrink:0;"></div>
+          <div>
+            <p class="body-sm" style="font-weight:600;color:var(--ink);">Red &middot; #C8291C</p>
+            <p style="font-size:11px;color:var(--muted);">Errors, warnings, destructive actions</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SLIDE 8 — EXTENDED COLORS
+     ═══════════════════════════════════════════════════════════════ -->
+<section class="slide section-mid" id="s8">
+  <img class="slide-logo" src="anthiva-logo-dark.png" alt="Anthiva">
+  <div class="inner">
+    <div class="section-tag" style="color:var(--acc);">Extended Palette</div>
+    <h2 class="h2" style="margin-bottom:36px;max-width:800px;">
+      Dark and Light Modes Built From the Same Tokens
+    </h2>
+    <div class="grid2" style="--g:28px;">
+      <!-- Light mode -->
+      <div>
+        <div class="lbl" style="font-size:10px;margin-bottom:16px;">Light Mode</div>
+        <div style="border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.1);">
+          <div style="background:#FFFEF7;padding:24px 22px;display:flex;flex-direction:column;gap:10px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-size:13px;font-weight:700;color:#101010;">Background</span>
+              <span style="font-size:11px;font-family:'Space Grotesk',monospace;color:#737373;">#FFFEF7</span>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <div style="flex:1;height:28px;border-radius:6px;background:#101010;"></div>
+              <div style="flex:1;height:28px;border-radius:6px;background:#1A56DB;"></div>
+              <div style="flex:1;height:28px;border-radius:6px;background:#C8291C;"></div>
+              <div style="flex:1;height:28px;border-radius:6px;background:#E8E8E4;"></div>
+            </div>
+            <div style="display:flex;gap:8px;font-size:11px;color:#737373;font-family:'Space Grotesk',monospace;">
+              <span style="flex:1;text-align:center;">Text</span>
+              <span style="flex:1;text-align:center;">Accent</span>
+              <span style="flex:1;text-align:center;">Logo</span>
+              <span style="flex:1;text-align:center;">Border</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Dark mode -->
+      <div>
+        <div class="lbl" style="font-size:10px;margin-bottom:16px;">Dark Mode</div>
+        <div style="border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.1);">
+          <div style="background:#0F0B1E;padding:24px 22px;display:flex;flex-direction:column;gap:10px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-size:13px;font-weight:700;color:#F0ECF8;">Background</span>
+              <span style="font-size:11px;font-family:'Space Grotesk',monospace;color:#8B82A0;">#0F0B1E</span>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <div style="flex:1;height:28px;border-radius:6px;background:#F0ECF8;"></div>
+              <div style="flex:1;height:28px;border-radius:6px;background:#1A56DB;"></div>
+              <div style="flex:1;height:28px;border-radius:6px;background:#C8291C;"></div>
+              <div style="flex:1;height:28px;border-radius:6px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);"></div>
+            </div>
+            <div style="display:flex;gap:8px;font-size:11px;color:#8B82A0;font-family:'Space Grotesk',monospace;">
+              <span style="flex:1;text-align:center;">Text</span>
+              <span style="flex:1;text-align:center;">Accent</span>
+              <span style="flex:1;text-align:center;">Logo</span>
+              <span style="flex:1;text-align:center;">Border</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:28px;">
+      <div class="lbl" style="font-size:10px;margin-bottom:14px;">Gradient Usage</div>
+      <div style="display:flex;gap:14px;">
+        <div style="flex:1;height:48px;border-radius:10px;background:linear-gradient(135deg,#1A56DB 0%,#1A56DB 100%);"></div>
+        <div style="flex:1;height:48px;border-radius:10px;background:linear-gradient(135deg,#0F0B1E 0%,#1A56DB 100%);"></div>
+        <div style="flex:1;height:48px;border-radius:10px;background:linear-gradient(135deg,#1A56DB 0%,#C8291C 50%,#101010 100%);"></div>
+      </div>
+      <p class="body-sm" style="margin-top:10px;">Gradients are reserved for hero backgrounds and accent elements. Never apply to text or small UI components.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SLIDE 9 — TYPOGRAPHY (CSS VISUALIZATION)
+     ═══════════════════════════════════════════════════════════════ -->
+<section class="slide section-light" id="s9">
+  <img class="slide-logo" src="anthiva-logo-dark.png" alt="Anthiva">
+  <div class="inner">
+    <div class="section-tag" style="color:var(--acc);">Typography</div>
+    <h2 class="h2" style="margin-bottom:32px;max-width:700px;">
+      Inter 800 Headlines, Space Grotesk for Craft
+    </h2>
+    <div style="display:flex;flex-direction:column;gap:0;">
+      <div class="type-row">
+        <div class="type-meta">76px / 800</div>
+        <span style="font-family:'Inter',sans-serif;font-size:52px;font-weight:800;letter-spacing:-2.5px;line-height:1.05;color:var(--black);">Headline H1</span>
+      </div>
+      <div class="type-row">
+        <div class="type-meta">52px / 700</div>
+        <span style="font-family:'Inter',sans-serif;font-size:38px;font-weight:700;letter-spacing:-1.5px;line-height:1.1;color:var(--black);">Section Header H2</span>
+      </div>
+      <div class="type-row">
+        <div class="type-meta">38px / 600</div>
+        <span style="font-family:'Inter',sans-serif;font-size:28px;font-weight:600;letter-spacing:-1px;line-height:1.15;color:var(--black);">Card Title H3</span>
+      </div>
+      <div class="type-row">
+        <div class="type-meta">22px / 700</div>
+        <span style="font-family:'Inter',sans-serif;font-size:20px;font-weight:700;letter-spacing:-0.3px;line-height:1.25;color:var(--black);">Component Heading H4</span>
+      </div>
+      <div class="type-row">
+        <div class="type-meta">18px / 400</div>
+        <span style="font-size:18px;font-weight:400;line-height:1.75;color:var(--gray);">Body large &mdash; for introductory paragraphs and key statements</span>
+      </div>
+      <div class="type-row">
+        <div class="type-meta">16px / 400</div>
+        <span style="font-size:16px;font-weight:400;line-height:1.7;color:var(--gray);">Body &mdash; standard content, descriptions, and documentation text</span>
+      </div>
+      <div class="type-row">
+        <div class="type-meta">14px / 400</div>
+        <span style="font-size:14px;font-weight:400;line-height:1.6;color:var(--gray);">Body small &mdash; secondary content, card descriptions, metadata</span>
+      </div>
+      <div class="type-row">
+        <div class="type-meta">11px / 700</div>
+        <span style="font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--acc);">EYEBROW LABEL &middot; ALL CAPS &middot; ACCENT</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SLIDE 10 — COMPONENT LIBRARY
+     ═══════════════════════════════════════════════════════════════ -->
+<section class="slide section-mid" id="s10">
+  <img class="slide-logo" src="anthiva-logo-dark.png" alt="Anthiva">
+  <div class="inner">
+    <div class="section-tag" style="color:var(--acc);">Components</div>
+    <h2 class="h2" style="margin-bottom:32px;max-width:800px;">
+      A Composable Kit of Cards, Pills, and Buttons
+    </h2>
+    <div class="grid3" style="--g:18px;margin-bottom:24px;">
+      <!-- Card variants -->
+      <div>
+        <div class="lbl" style="font-size:10px;margin-bottom:12px;">Cards</div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div class="card" style="padding:16px 18px;">
+            <p class="body-sm" style="font-weight:600;color:var(--ink);">.card &mdash; Primary elevated</p>
+          </div>
+          <div class="card-n" style="padding:16px 18px;">
+            <p class="body-sm" style="font-weight:600;color:var(--ink);">.card-n &mdash; Neutral muted</p>
+          </div>
+          <div class="card-a" style="padding:16px 18px;">
+            <p class="body-sm" style="font-weight:600;color:var(--acc);">.card-a &mdash; Accent highlight</p>
+          </div>
+          <div class="card-dk" style="padding:16px 18px;">
+            <p class="body-sm" style="font-weight:600;color:var(--ink);">.card-dk &mdash; Glass dark</p>
+          </div>
+        </div>
+      </div>
+      <!-- Pills -->
+      <div>
+        <div class="lbl" style="font-size:10px;margin-bottom:12px;">Pills &amp; Tags</div>
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <span class="pill pill-a">Accent</span>
+            <span class="pill pill-n">Neutral</span>
+            <span class="pill pill-k">Solid</span>
+            <span class="pill pill-w">Glass</span>
+          </div>
+          <div class="hr-white"></div>
+          <div class="lbl" style="font-size:10px;margin-bottom:4px;">Status Pills</div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <span class="pill" style="background:rgba(22,163,74,.07);color:var(--green);border:1px solid rgba(22,163,74,.2);">Active</span>
+            <span class="pill" style="background:rgba(200,41,28,.07);color:var(--red);border:1px solid rgba(200,41,28,.18);">Error</span>
+            <span class="pill pill-a">Processing</span>
+          </div>
+          <div class="hr-white"></div>
+          <div class="lbl" style="font-size:10px;margin-bottom:4px;">Number Badge</div>
+          <div style="display:flex;gap:10px;align-items:center;">
+            <div class="nbadge">1</div>
+            <div class="nbadge">2</div>
+            <div class="nbadge">3</div>
+            <p class="body-sm" style="font-size:12px;">.nbadge</p>
+          </div>
+        </div>
+      </div>
+      <!-- Buttons -->
+      <div>
+        <div class="lbl" style="font-size:10px;margin-bottom:12px;">Buttons</div>
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <div style="padding:10px 24px;background:var(--acc);border-radius:8px;text-align:center;font-size:13px;font-weight:700;color:#fff;letter-spacing:.02em;">Primary Action</div>
+          <div style="padding:10px 24px;background:transparent;border:1px solid var(--acc-br);border-radius:8px;text-align:center;font-size:13px;font-weight:700;color:var(--acc);letter-spacing:.02em;">Secondary</div>
+          <div style="padding:10px 24px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:8px;text-align:center;font-size:13px;font-weight:700;color:var(--ink);letter-spacing:.02em;">Ghost</div>
+          <div class="hr-white" style="margin:4px 0;"></div>
+          <div class="lbl" style="font-size:10px;margin-bottom:4px;">Progress Bar</div>
+          <div class="bar" style="height:6px;"><div class="fill" style="width:68%;"></div></div>
+          <p class="body-sm" style="font-size:11px;">68% &mdash; .bar + .fill</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SLIDE 11 — LAYOUT PRINCIPLES
+     ═══════════════════════════════════════════════════════════════ -->
+<section class="slide section-light" id="s11">
+  <img class="slide-logo" src="anthiva-logo-dark.png" alt="Anthiva">
+  <div class="inner">
+    <div class="section-tag" style="color:var(--acc);">Layout</div>
+    <h2 class="h2" style="margin-bottom:36px;max-width:800px;">
+      1296px Grid, 8px Base Unit, Relentless Alignment
+    </h2>
+    <div class="grid2" style="--g:40px;">
+      <div>
+        <div style="display:flex;flex-direction:column;gap:16px;">
+          <div class="card-dk" style="padding:22px;display:flex;align-items:flex-start;gap:14px;">
+            <div class="nbadge" style="margin-top:2px;">1</div>
+            <div>
+              <div class="h4" style="font-size:15px;margin-bottom:4px;">Max-width: 1296px</div>
+              <p class="body-sm">Content container. Centered with equal padding. 72px slide padding on all sides.</p>
+            </div>
+          </div>
+          <div class="card-dk" style="padding:22px;display:flex;align-items:flex-start;gap:14px;">
+            <div class="nbadge" style="margin-top:2px;">2</div>
+            <div>
+              <div class="h4" style="font-size:15px;margin-bottom:4px;">8px Base Unit</div>
+              <p class="body-sm">All spacing is a multiple of 8px. Gaps: 16, 24, 32, 40, 56, 72. Never use arbitrary values.</p>
+            </div>
+          </div>
+          <div class="card-dk" style="padding:22px;display:flex;align-items:flex-start;gap:14px;">
+            <div class="nbadge" style="margin-top:2px;">3</div>
+            <div>
+              <div class="h4" style="font-size:15px;margin-bottom:4px;">Border Radius: 14px</div>
+              <p class="body-sm">Standard for cards and containers. Use 8px for small elements, 100px for pills.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Spacing visualization -->
+      <div>
+        <div class="lbl" style="font-size:10px;margin-bottom:16px;">Spacing Scale (CSS Visualization)</div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <span style="font-size:11px;font-weight:600;color:var(--muted);width:48px;text-align:right;font-family:'Space Grotesk',monospace;flex-shrink:0;">8px</span>
+            <div style="width:8px;height:16px;background:var(--acc);border-radius:3px;flex-shrink:0;"></div>
+            <span style="font-size:11px;color:var(--gray);">Tight &mdash; inline elements</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;">
+            <span style="font-size:11px;font-weight:600;color:var(--muted);width:48px;text-align:right;font-family:'Space Grotesk',monospace;flex-shrink:0;">16px</span>
+            <div style="width:16px;height:16px;background:var(--acc);border-radius:3px;opacity:.85;flex-shrink:0;"></div>
+            <span style="font-size:11px;color:var(--gray);">Compact &mdash; card internals</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;">
+            <span style="font-size:11px;font-weight:600;color:var(--muted);width:48px;text-align:right;font-family:'Space Grotesk',monospace;flex-shrink:0;">24px</span>
+            <div style="width:24px;height:16px;background:var(--acc);border-radius:3px;opacity:.7;flex-shrink:0;"></div>
+            <span style="font-size:11px;color:var(--gray);">Standard &mdash; between sections</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;">
+            <span style="font-size:11px;font-weight:600;color:var(--muted);width:48px;text-align:right;font-family:'Space Grotesk',monospace;flex-shrink:0;">40px</span>
+            <div style="width:40px;height:16px;background:var(--acc);border-radius:3px;opacity:.55;flex-shrink:0;"></div>
+            <span style="font-size:11px;color:var(--gray);">Generous &mdash; grid gaps</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;">
+            <span style="font-size:11px;font-weight:600;color:var(--muted);width:48px;text-align:right;font-family:'Space Grotesk',monospace;flex-shrink:0;">56px</span>
+            <div style="width:56px;height:16px;background:var(--acc);border-radius:3px;opacity:.4;flex-shrink:0;"></div>
+            <span style="font-size:11px;color:var(--gray);">Spacious &mdash; slide padding</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;">
+            <span style="font-size:11px;font-weight:600;color:var(--muted);width:48px;text-align:right;font-family:'Space Grotesk',monospace;flex-shrink:0;">72px</span>
+            <div style="width:72px;height:16px;background:var(--acc);border-radius:3px;opacity:.25;flex-shrink:0;"></div>
+            <span style="font-size:11px;color:var(--gray);">Maximum &mdash; hero sections</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SLIDE 12 — ICONOGRAPHY
+     ═══════════════════════════════════════════════════════════════ -->
+<section class="slide section-dark" id="s12">
+  <img class="slide-logo" src="anthiva-logo-dark.png" alt="Anthiva">
+  <div class="inner">
+    <div class="section-tag" style="color:var(--acc);">Iconography</div>
+    <h2 class="h2" style="margin-bottom:16px;max-width:700px;color:#fff;">
+      Geometric Line Icons, 1.5px Stroke, Rounded Caps
+    </h2>
+    <p class="body" style="margin-bottom:36px;max-width:550px;">All icons follow a 24px grid with consistent 1.5px stroke weight. Simple, geometric, never decorative.</p>
+    <div class="grid4" style="--g:16px;margin-bottom:32px;">
+      <div class="card-dk" style="padding:24px;text-align:center;display:flex;flex-direction:column;align-items:center;min-height:140px;">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#1A56DB" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom:14px;">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/>
+        </svg>
+        <p class="body-sm" style="color:var(--ink);font-size:12px;">Document</p>
+      </div>
+      <div class="card-dk" style="padding:24px;text-align:center;display:flex;flex-direction:column;align-items:center;min-height:140px;">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#1A56DB" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom:14px;">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+        </svg>
+        <p class="body-sm" style="color:var(--ink);font-size:12px;">Analyze</p>
+      </div>
+      <div class="card-dk" style="padding:24px;text-align:center;display:flex;flex-direction:column;align-items:center;min-height:140px;">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#1A56DB" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom:14px;">
+          <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+        </svg>
+        <p class="body-sm" style="color:var(--ink);font-size:12px;">Finance</p>
+      </div>
+      <div class="card-dk" style="padding:24px;text-align:center;display:flex;flex-direction:column;align-items:center;min-height:140px;">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#1A56DB" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom:14px;">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/>
+        </svg>
+        <p class="body-sm" style="color:var(--ink);font-size:12px;">Security</p>
+      </div>
+    </div>
+    <div class="grid2" style="--g:24px;">
+      <div class="do-card" style="display:flex;align-items:center;gap:14px;">
+        <span style="font-size:18px;color:var(--acc);font-weight:700;">&#10003;</span>
+        <p class="body-sm" style="color:var(--ink);">Consistent 1.5px stroke, rounded caps, 24px grid</p>
+      </div>
+      <div class="dont-card" style="display:flex;align-items:center;gap:14px;">
+        <span style="font-size:18px;color:var(--red);font-weight:700;">&#10007;</span>
+        <p class="body-sm" style="color:var(--ink);">Filled icons, illustrations, emoji, or mixed icon weights</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SLIDE 13 — APPLICATION EXAMPLES
+     ═══════════════════════════════════════════════════════════════ -->
+<section class="slide section-light" id="s13">
+  <img class="slide-logo" src="anthiva-logo-dark.png" alt="Anthiva">
+  <div class="inner">
+    <div class="section-tag" style="color:var(--acc);">Application</div>
+    <h2 class="h2" style="margin-bottom:36px;max-width:800px;">
+      The Brand System in Context Across 3 Surfaces
+    </h2>
+    <div class="grid3" style="--g:18px;">
+      <!-- Presentation mockup -->
+      <div class="card" style="padding:0;overflow:hidden;display:flex;flex-direction:column;min-height:310px;">
+        <div style="background:linear-gradient(135deg,#0F0B1E 0%,#1A56DB 100%);padding:28px 22px;flex:1;display:flex;flex-direction:column;justify-content:flex-end;">
+          <span style="font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:8px;">PRESENTATION</span>
+          <span style="font-size:18px;font-weight:700;color:#fff;letter-spacing:-.5px;line-height:1.2;">Extract. Analyze.<br>Act.</span>
+          <div style="margin-top:12px;display:flex;gap:4px;">
+            <div style="width:18px;height:3px;border-radius:2px;background:#1A56DB;"></div>
+            <div style="width:18px;height:3px;border-radius:2px;background:rgba(255,255,255,.2);"></div>
+            <div style="width:18px;height:3px;border-radius:2px;background:rgba(255,255,255,.2);"></div>
+          </div>
+        </div>
+        <div style="padding:16px 22px;background:rgba(255,255,255,.04);">
+          <p class="body-sm" style="font-weight:600;color:var(--ink);font-size:12px;">Investor Decks</p>
+          <p style="font-size:11px;color:var(--muted);">Dark theme, blue accents, full-bleed hero slides</p>
+        </div>
+      </div>
+      <!-- UI mockup -->
+      <div class="card" style="padding:0;overflow:hidden;display:flex;flex-direction:column;min-height:310px;">
+        <div style="background:#FFFEF7;padding:16px 22px;flex:1;display:flex;flex-direction:column;">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:14px;">
+            <div style="width:8px;height:8px;border-radius:50%;background:#C8291C;"></div>
+            <span style="font-size:12px;font-weight:700;color:#101010;">Anthiva</span>
+          </div>
+          <div style="background:#F5F5F0;border:1px solid #E8E8E4;border-radius:8px;padding:12px;flex:1;display:flex;flex-direction:column;gap:6px;">
+            <div style="height:6px;width:60%;background:#E8E8E4;border-radius:3px;"></div>
+            <div style="height:6px;width:80%;background:#E8E8E4;border-radius:3px;"></div>
+            <div style="height:6px;width:40%;background:#1A56DB;border-radius:3px;"></div>
+          </div>
+        </div>
+        <div style="padding:16px 22px;background:rgba(255,255,255,.04);">
+          <p class="body-sm" style="font-weight:600;color:var(--ink);font-size:12px;">Product UI</p>
+          <p style="font-size:11px;color:var(--muted);">Warm white, blue accent, minimal chrome</p>
+        </div>
+      </div>
+      <!-- Print mockup -->
+      <div class="card" style="padding:0;overflow:hidden;display:flex;flex-direction:column;min-height:310px;">
+        <div style="background:#101010;padding:28px 22px;flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;">
+          <div style="width:80px;height:48px;background:#FFFEF7;border-radius:4px;display:flex;align-items:center;justify-content:center;">
+            <span style="font-size:11px;font-weight:800;color:#101010;letter-spacing:-.3px;">Anthiva</span>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <div style="width:32px;height:4px;border-radius:2px;background:#1A56DB;"></div>
+            <div style="width:32px;height:4px;border-radius:2px;background:#C8291C;"></div>
+          </div>
+        </div>
+        <div style="padding:16px 22px;background:rgba(255,255,255,.04);">
+          <p class="body-sm" style="font-weight:600;color:var(--ink);font-size:12px;">Print &amp; Collateral</p>
+          <p style="font-size:11px;color:var(--muted);">Black stock, foil stamping, minimal color</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SLIDE 14 — RESOURCES / CONTACT
+     ═══════════════════════════════════════════════════════════════ -->
+<section class="slide section-dark" id="s14">
+  <div aria-hidden="true" style="position:absolute;bottom:-160px;left:50%;transform:translateX(-50%);width:600px;height:600px;border-radius:50%;
+       background:radial-gradient(circle at 50% 50%,rgba(26,86,219,.1) 0%,transparent 55%);pointer-events:none;"></div>
+  <img class="slide-logo" src="anthiva-logo-dark.png" alt="Anthiva">
+  <div class="inner" style="text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;">
+    <div class="section-tag-center">Resources</div>
+    <h1 class="headline-xl" style="color:#fff;margin-bottom:24px;font-size:clamp(48px,5.5vw,72px);">
+      Build With<br>the Brand
+    </h1>
+    <div class="hr-white" style="max-width:60px;width:100%;margin:0 auto 28px;"></div>
+    <p class="body-lg" style="color:rgba(255,255,255,.45);max-width:520px;margin-bottom:40px;">
+      All assets, tokens, and templates available in the Anthiva design system repository. Questions go to the brand team.
+    </p>
+    <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+      <div class="card-a" style="padding:14px 28px;border-radius:10px;text-align:center;">
+        <p style="font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--acc);margin-bottom:4px;">Design Files</p>
+        <p class="body-sm" style="color:var(--ink);">Figma &middot; brand.anthiva.ai</p>
+      </div>
+      <div class="card-a" style="padding:14px 28px;border-radius:10px;text-align:center;">
+        <p style="font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--acc);margin-bottom:4px;">Logo Assets</p>
+        <p class="body-sm" style="color:var(--ink);">SVG, PNG &middot; /brand/logos</p>
+      </div>
+      <div class="card-a" style="padding:14px 28px;border-radius:10px;text-align:center;">
+        <p style="font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--acc);margin-bottom:4px;">Brand Contact</p>
+        <p class="body-sm" style="color:var(--ink);">dheeraj@anthiva.ai</p>
+      </div>
+    </div>
+    <div style="margin-top:40px;">
+      <p class="caption" style="color:rgba(255,255,255,.25);">Anthiva Inc. &middot; Delaware, USA &middot; anthiva.ai &middot; Version 1.0 &middot; March 2026</p>
+    </div>
+  </div>
+</section>
+
+<!-- Fixed Print Button (Scroll Mode) -->
+<button id="print-btn" onclick="window.print()" style="position:fixed;bottom:24px;right:24px;z-index:900;background:rgba(26,86,219,.9);color:#fff;border:none;border-radius:8px;padding:10px 20px;font-size:12px;font-weight:700;letter-spacing:.05em;cursor:pointer;font-family:inherit;box-shadow:0 4px 16px rgba(26,86,219,.3);">PDF</button>
+
+</body>
+</html>
